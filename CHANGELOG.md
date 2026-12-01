@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-01
+
+Metadata release. No code or API changes.
+
+### Changed
+- Project URLs (Homepage, Source, PyPI) point at the current repository and the PyPI page.
+
+[0.1.2]: https://github.com/omarelshamy25x/shamy-hijri/releases/tag/v0.1.2
+
 ## [0.1.1] - 2026-12-01
 
 Documentation and packaging release. No API changes.
