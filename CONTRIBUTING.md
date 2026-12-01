@@ -27,9 +27,9 @@ pip install pytest hijri-converter
 pytest -q
 ```
 
-`hijri-converter` is only used by one cross-check test, which skips if it is not installed.
-That test compares this library against an independent implementation across the whole
-range, so please keep it passing.
+`hijri-converter` (the former name of hijridate) is only used by one comparison test, which skips if it is not installed.
+The month table here is derived from hijridate's, so that test is not an independent check
+of the calendar. It catches transcription mistakes, so please keep it passing.
 
 ## What is useful
 

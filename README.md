@@ -23,7 +23,7 @@ datetime.date(2024, 7, 7)
 - **The whole calendar is built in.** The Umm al-Qura month table for 1343-1500 AH (1924-08-01 to 2077-11-16) ships as one compact string, so conversion is a `bisect` over month start ordinals: O(log n), no I/O.
 - **Both directions, one type.** `HijriDate` is immutable, comparable and sortable, and knows its Gregorian twin.
 - **Bilingual output.** Month and weekday names in Arabic and English, with optional Arabic-Indic digits.
-- **Tested across the entire range.** Every single day from 1924 to 2077 round-trips, plus published reference dates and a cross-check against the independent `hijri-converter` package.
+- **Tested across the entire range.** Every single day from 1924 to 2077 round-trips, plus published reference dates and a comparison test against `hijridate`. The month table itself is derived from hijridate's (see Month data credit below), so that comparison guards against transcription errors, not against errors in the published calendar.
 
 ## Install
 
@@ -79,7 +79,7 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 - Supported: 1 Muharram 1343 AH (1924-08-01) through the end of 1500 AH (2077-11-16). Anything outside raises `ValueError` instead of returning a quietly wrong date.
 - Month lengths follow the published Umm al-Qura calendar. Years before 1356 AH are historical and contain a few 28 or 31 day months; official Umm al-Qura starts at 1356 AH.
 - Umm al-Qura is an administrative calendar. Actual moon sighting in a given country can differ by a day, so treat this as the Saudi civil calendar, not as a religious ruling.
-- The table was cross-checked against the MIT-licensed [hijri-converter](https://github.com/dralshehri/hijri-converter) project, and the test suite compares both implementations over decades of dates.
+- The month table is derived from the MIT-licensed [hijridate](https://github.com/dralshehri/hijridate) project (formerly hijri-converter), whose data is compiled from the officially published Umm al-Qura calendars. It is not an independent source, and the test suite's comparison with hijridate only checks that this library reads the table correctly.
 
 ## Development
 
@@ -108,4 +108,4 @@ Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both f
 
 MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Omar Elshamy.
 
-Month data credit: cross-checked against [hijri-converter](https://github.com/dralshehri/hijri-converter) (MIT).
+Month data credit: the month-length table is derived from [hijridate](https://github.com/dralshehri/hijridate) by Mohammed Alshehri (MIT). See the Third-party notice in LICENSE.

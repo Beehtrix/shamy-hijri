@@ -1,7 +1,7 @@
 """Umm al-Qura month-length table (AH 1343-1499 plus 1500 handled by table end).
 Each char = month length - 28, months in order from 1 Muharram 1343 AH.
-Data cross-checked against the hijri-converter project (MIT) tables, which follow
-the published Umm al-Qura calendar. Pre-1356 AH entries are historical and
+Data derived from the hijridate project (formerly hijri-converter, MIT, Mohammed Alshehri),
+whose tables are compiled from the published Umm al-Qura calendars. Not an independent source. Pre-1356 AH entries are historical and
 sometimes irregular (28 or 31 days); from 1356 AH months are mostly 29/30.
 """
 
