@@ -3,6 +3,17 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-01
+
+Documentation and packaging release. No API changes.
+
+### Changed
+- README rewritten and now used as the PyPI project description: install from PyPI, quick start, a full API table, accuracy notes and the project's honest limits.
+- Added `[project.urls]` (homepage, source, PyPI) and trove classifiers.
+- Added a GitHub Actions workflow that runs the test suite on Python 3.8 to 3.13.
+
+[0.1.1]: https://github.com/omarelshamyx-dotcom/shamy-hijri/releases/tag/v0.1.1
+
 ## [0.1.0] - 2026-12-01
 
 First public release.
