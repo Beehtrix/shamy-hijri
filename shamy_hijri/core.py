@@ -1,0 +1,116 @@
+"""Core Umm al-Qura conversion logic (pure Python, no dependencies)."""
+from __future__ import annotations
+
+import bisect
+import datetime as _dt
+from dataclasses import dataclass
+from itertools import accumulate
+
+from ._data import EPOCH_ISO, FIRST_YEAR, LAST_YEAR, LENGTHS
+
+MONTHS_AR = ("محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة",
+             "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة")
+MONTHS_EN = ("Muharram", "Safar", "Rabi' al-awwal", "Rabi' al-thani", "Jumada al-awwal",
+             "Jumada al-thani", "Rajab", "Sha'ban", "Ramadan", "Shawwal",
+             "Dhu al-Qi'dah", "Dhu al-Hijjah")
+# index = datetime.weekday() (Monday=0)
+WEEKDAYS_AR = ("الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد")
+WEEKDAYS_EN = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+ARABIC_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+_EPOCH = _dt.date.fromisoformat(EPOCH_ISO).toordinal()
+_LEN = [28 + int(c) for c in LENGTHS]
+_STARTS = [_EPOCH] + [_EPOCH + s for s in accumulate(_LEN)]  # month start ordinals
+_END = _STARTS[-1] - 1  # last supported day (ordinal)
+
+SUPPORTED_RANGE = (_dt.date.fromordinal(_STARTS[0]), _dt.date.fromordinal(_END))
+
+
+def _month_index(year: int, month: int) -> int:
+    if not (1 <= month <= 12) or not (FIRST_YEAR <= year <= LAST_YEAR):
+        raise ValueError(f"Hijri month out of supported range: {year}-{month}")
+    return (year - FIRST_YEAR) * 12 + month - 1
+
+
+def month_length(year: int, month: int) -> int:
+    """Number of days in an Umm al-Qura month."""
+    return _LEN[_month_index(year, month)]
+
+
+def year_length(year: int) -> int:
+    return sum(month_length(year, m) for m in range(1, 13))
+
+
+def is_valid(year: int, month: int, day: int) -> bool:
+    try:
+        return 1 <= day <= month_length(year, month)
+    except ValueError:
+        return False
+
+
+@dataclass(frozen=True, order=True)
+class HijriDate:
+    year: int
+    month: int
+    day: int
+
+    def __post_init__(self):
+        if not is_valid(self.year, self.month, self.day):
+            raise ValueError(f"Invalid or unsupported Hijri date: {self.year}-{self.month}-{self.day}")
+
+    def to_gregorian(self) -> _dt.date:
+        return to_gregorian(self.year, self.month, self.day)
+
+    @classmethod
+    def from_gregorian(cls, d: _dt.date) -> "HijriDate":
+        return to_hijri(d)
+
+    @property
+    def month_name_ar(self) -> str:
+        return MONTHS_AR[self.month - 1]
+
+    @property
+    def month_name_en(self) -> str:
+        return MONTHS_EN[self.month - 1]
+
+    @property
+    def weekday_name_ar(self) -> str:
+        return WEEKDAYS_AR[self.to_gregorian().weekday()]
+
+    @property
+    def weekday_name_en(self) -> str:
+        return WEEKDAYS_EN[self.to_gregorian().weekday()]
+
+    def isoformat(self) -> str:
+        return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
+
+    def format(self, lang: str = "en", arabic_digits: bool = False) -> str:
+        """'1 Ramadan 1445' or '١ رمضان ١٤٤٥ هـ'."""
+        if lang == "ar":
+            s = f"{self.day} {self.month_name_ar} {self.year} هـ"
+        else:
+            s = f"{self.day} {self.month_name_en} {self.year} AH"
+        return s.translate(ARABIC_DIGITS) if arabic_digits else s
+
+    def __str__(self) -> str:
+        return self.isoformat()
+
+
+def to_gregorian(year: int, month: int, day: int) -> _dt.date:
+    if not is_valid(year, month, day):
+        raise ValueError(f"Invalid or unsupported Hijri date: {year}-{month}-{day}")
+    return _dt.date.fromordinal(_STARTS[_month_index(year, month)] + day - 1)
+
+
+def to_hijri(d: _dt.date) -> HijriDate:
+    if isinstance(d, _dt.datetime):
+        d = d.date()
+    o = d.toordinal()
+    if not (_STARTS[0] <= o <= _END):
+        raise ValueError(f"Date outside supported range {SUPPORTED_RANGE[0]}..{SUPPORTED_RANGE[1]}: {d}")
+    i = bisect.bisect_right(_STARTS, o) - 1
+    return HijriDate(FIRST_YEAR + i // 12, i % 12 + 1, o - _STARTS[i] + 1)
+
+
+def today() -> HijriDate:
+    return to_hijri(_dt.date.today())

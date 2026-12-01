@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shamy-hijri"
+version = "0.1.0"
+description = "Umm al-Qura (Hijri) date conversion, dependency-free. By Omar Elshamy."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Omar Elshamy" }]
+requires-python = ">=3.8"
+keywords = ["hijri", "umm al-qura", "islamic calendar", "arabic", "dates"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Natural Language :: Arabic",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/omarelshamyx-dotcom/shamy-hijri"
+Source = "https://github.com/omarelshamyx-dotcom/shamy-hijri"
+PyPI = "https://pypi.org/project/shamy-hijri/"
+
+[tool.setuptools]
+packages = ["shamy_hijri"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
