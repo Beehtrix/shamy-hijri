@@ -68,3 +68,46 @@ def test_formatting_and_names():
 def test_datetime_and_ordering():
     assert to_hijri(dt.datetime(2024, 7, 7, 23, 59)) == HijriDate(1446, 1, 1)
     assert HijriDate(1445, 9, 1) < HijriDate(1446, 1, 1)
+
+# --- Calendar-shape invariants (issue #4) -------------------------------------
+# The month table is published Umm al-Qura data. Pre-1356 AH entries are
+# historical and occasionally irregular (28 or 31 days), and a handful of later
+# years are 353/356 days. Those values are documented in shamy_hijri/_data.py
+# and must not be changed quietly. We therefore assert:
+#   1. month lengths always sum to the year length, over the entire range;
+#   2. every month is 29/30 and every year 354/355 EXCEPT for the known
+#      irregular entries listed below. Any NEW deviation fails the test.
+FIRST_YEAR, LAST_YEAR = 1343, 1500
+KNOWN_IRREGULAR_MONTHS = {
+    (1343, 9), (1345, 5), (1345, 8), (1348, 11),
+    (1348, 12), (1349, 10), (1349, 11), (1364, 8),
+}
+KNOWN_IRREGULAR_YEARS = {1343: 356, 1344: 353, 1349: 356, 1356: 353, 1401: 353}
+
+
+def test_month_lengths_sum_to_year_length_whole_range():
+    for y in range(FIRST_YEAR, LAST_YEAR + 1):
+        assert sum(month_length(y, m) for m in range(1, 13)) == year_length(y), y
+
+
+def test_month_lengths_are_29_or_30_except_known_irregular():
+    seen_irregular = set()
+    for y in range(FIRST_YEAR, LAST_YEAR + 1):
+        for m in range(1, 13):
+            length = month_length(y, m)
+            if length in (29, 30):
+                continue
+            seen_irregular.add((y, m))
+            assert length in (28, 31), (y, m, length)
+    assert seen_irregular == KNOWN_IRREGULAR_MONTHS
+
+
+def test_year_lengths_are_354_or_355_except_known_irregular():
+    seen_irregular = {}
+    for y in range(FIRST_YEAR, LAST_YEAR + 1):
+        length = year_length(y)
+        if length in (354, 355):
+            continue
+        seen_irregular[y] = length
+    assert seen_irregular == KNOWN_IRREGULAR_YEARS
+
