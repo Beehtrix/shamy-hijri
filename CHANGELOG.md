@@ -5,12 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-01
+
+Documentation correction plus `from_iso()`.
+
 ### Changed
 - Corrected how the month data is described. The table is derived from hijridate (formerly hijri-converter, MIT), not an independent source, so the README, CONTRIBUTING and data docstring no longer call the comparison test a cross-check against an independent implementation. Added a third-party notice to LICENSE. Thanks to @dralshehri for pointing this out.
 
 ### Added
 - `HijriDate.from_iso()` parses the `isoformat()` shape and raises `ValueError` otherwise, contributed by [@agenticsymphony-tech](https://github.com/agenticsymphony-tech) in #6.
 - Calendar-shape tests: month lengths sum to the year length across the full supported range (1343-1500 AH), and month/year lengths are checked against 29/30 and 354/355 with the documented historical irregular entries listed explicitly as exceptions.
+
+[0.1.3]: https://github.com/omarelshamy25x/shamy-hijri/releases/tag/v0.1.3
 
 ## [0.1.2] - 2026-12-01
 
