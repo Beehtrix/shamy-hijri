@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- `HijriDate.from_iso()` parses the `isoformat()` shape and raises `ValueError` otherwise, contributed by [@agenticsymphony-tech](https://github.com/agenticsymphony-tech) in #6.
 - Calendar-shape tests: month lengths sum to the year length across the full supported range (1343-1500 AH), and month/year lengths are checked against 29/30 and 354/355 with the documented historical irregular entries listed explicitly as exceptions.
 
 ## [0.1.2] - 2026-12-01
