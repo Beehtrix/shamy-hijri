@@ -20,8 +20,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/omarelshamyx-dotcom/shamy-hijri"
-Source = "https://github.com/omarelshamyx-dotcom/shamy-hijri"
+Homepage = "https://github.com/omarelshamy25x/shamy-hijri"
+Source = "https://github.com/omarelshamy25x/shamy-hijri"
 PyPI = "https://pypi.org/project/shamy-hijri/"
 
 [tool.setuptools]

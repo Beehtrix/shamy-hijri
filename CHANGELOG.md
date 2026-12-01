@@ -12,7 +12,7 @@ Documentation and packaging release. No API changes.
 - Added `[project.urls]` (homepage, source, PyPI) and trove classifiers.
 - Added a GitHub Actions workflow that runs the test suite on Python 3.8 to 3.13.
 
-[0.1.1]: https://github.com/omarelshamyx-dotcom/shamy-hijri/releases/tag/v0.1.1
+[0.1.1]: https://github.com/omarelshamy25x/shamy-hijri/releases/tag/v0.1.1
 
 ## [0.1.0] - 2026-12-01
 
@@ -25,4 +25,4 @@ First public release.
 - Full Umm al-Qura month table embedded as a compact string, no data files and no dependencies.
 - Tests: every day in range round-trips, published reference dates, and a cross-check against the independent `hijri-converter` package.
 
-[0.1.0]: https://github.com/omarelshamyx-dotcom/shamy-hijri/releases/tag/v0.1.0
+[0.1.0]: https://github.com/omarelshamy25x/shamy-hijri/releases/tag/v0.1.0

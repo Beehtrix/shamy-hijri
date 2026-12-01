@@ -3,7 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/shamy-hijri.svg)](https://pypi.org/project/shamy-hijri/)
 [![Python versions](https://img.shields.io/pypi/pyversions/shamy-hijri.svg)](https://pypi.org/project/shamy-hijri/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![tests](https://github.com/omarelshamyx-dotcom/shamy-hijri/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamyx-dotcom/shamy-hijri/actions/workflows/tests.yml)
+[![tests](https://github.com/omarelshamy25x/shamy-hijri/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-hijri/actions/workflows/tests.yml)
 
 Umm al-Qura (Hijri) to Gregorian date conversion in pure Python. No dependencies, no data files, no network.
 
@@ -83,7 +83,7 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 ## Development
 
 ```bash
-git clone https://github.com/omarelshamyx-dotcom/shamy-hijri.git
+git clone https://github.com/omarelshamy25x/shamy-hijri.git
 cd shamy-hijri
 pip install -e .
 pip install pytest hijri-converter
