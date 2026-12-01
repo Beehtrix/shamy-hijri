@@ -94,9 +94,14 @@ The test suite walks every day in the supported range, so it takes a few seconds
 
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and look at the
-issues labelled `good first issue`. Small, focused pull requests that come with a test are
-the easiest to merge.
+Contributions are welcome, including small ones. You do not need to ask first.
+
+1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-hijri/labels/good%20first%20issue) and comment that you are taking it.
+2. Fork the repo and install it with `pip install -e .`, then run `python -m pytest`.
+3. Make one focused change with a test, and open a pull request that says what it changes and why.
+
+Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests.
+
 
 ## License
 
