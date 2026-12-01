@@ -68,3 +68,20 @@ def test_formatting_and_names():
 def test_datetime_and_ordering():
     assert to_hijri(dt.datetime(2024, 7, 7, 23, 59)) == HijriDate(1446, 1, 1)
     assert HijriDate(1445, 9, 1) < HijriDate(1446, 1, 1)
+
+def test_from_iso_parses_and_roundtrips():
+    assert HijriDate.from_iso("1445-09-01") == HijriDate(1445, 9, 1)
+    d, end = SUPPORTED_RANGE
+    while d <= end:
+        h = to_hijri(d)
+        assert HijriDate.from_iso(h.isoformat()) == h
+        d += dt.timedelta(days=1)
+
+@pytest.mark.parametrize("value", [
+    "1445-9-1", "14450901", "1445/09/01", "1445-09-01T00:00", "", " 1445-09-01",
+    "1445-09-01\n", "abcd-ef-gh", "1445-09-0x", "١٤٤٥-٠٩-٠١",
+    "1445-09-31", "1445-13-01", "1445-09-00", "1600-01-01",
+])
+def test_from_iso_rejects_invalid(value):
+    with pytest.raises(ValueError):
+        HijriDate.from_iso(value)

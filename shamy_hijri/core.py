@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import bisect
 import datetime as _dt
+import re
 from dataclasses import dataclass
 from itertools import accumulate
 
@@ -24,6 +25,7 @@ _STARTS = [_EPOCH] + [_EPOCH + s for s in accumulate(_LEN)]  # month start ordin
 _END = _STARTS[-1] - 1  # last supported day (ordinal)
 
 SUPPORTED_RANGE = (_dt.date.fromordinal(_STARTS[0]), _dt.date.fromordinal(_END))
+_ISO_RE = re.compile(r"([0-9]{4})-([0-9]{2})-([0-9]{2})")
 
 
 def _month_index(year: int, month: int) -> int:
@@ -64,6 +66,14 @@ class HijriDate:
     @classmethod
     def from_gregorian(cls, d: _dt.date) -> "HijriDate":
         return to_hijri(d)
+
+    @classmethod
+    def from_iso(cls, value: str) -> "HijriDate":
+        """Parse 'YYYY-MM-DD' as produced by isoformat(); raise ValueError otherwise."""
+        m = _ISO_RE.fullmatch(value) if isinstance(value, str) else None
+        if m is None:
+            raise ValueError(f"Invalid Hijri ISO date: {value!r}")
+        return cls(int(m.group(1)), int(m.group(2)), int(m.group(3)))
 
     @property
     def month_name_ar(self) -> str:
