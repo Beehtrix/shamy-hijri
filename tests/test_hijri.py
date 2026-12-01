@@ -111,3 +111,20 @@ def test_year_lengths_are_354_or_355_except_known_irregular():
         seen_irregular[y] = length
     assert seen_irregular == KNOWN_IRREGULAR_YEARS
 
+
+def test_from_iso_parses_and_roundtrips():
+    assert HijriDate.from_iso("1445-09-01") == HijriDate(1445, 9, 1)
+    d, end = SUPPORTED_RANGE
+    while d <= end:
+        h = to_hijri(d)
+        assert HijriDate.from_iso(h.isoformat()) == h
+        d += dt.timedelta(days=1)
+
+@pytest.mark.parametrize("value", [
+    "1445-9-1", "14450901", "1445/09/01", "1445-09-01T00:00", "", " 1445-09-01",
+    "1445-09-01\n", "abcd-ef-gh", "1445-09-0x", "١٤٤٥-٠٩-٠١",
+    "1445-09-31", "1445-13-01", "1445-09-00", "1600-01-01",
+])
+def test_from_iso_rejects_invalid(value):
+    with pytest.raises(ValueError):
+        HijriDate.from_iso(value)
