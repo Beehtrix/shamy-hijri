@@ -65,6 +65,30 @@ def test_formatting_and_names():
     assert h.weekday_name_en == "Monday" and h.weekday_name_ar == "الاثنين"
     assert str(h) == "1445-09-01"
 
+@pytest.mark.parametrize("lang", ["fr", "EN", "", "ar_EG"])
+def test_format_lang_rejects_unsupported_values(lang):
+    with pytest.raises(ValueError) as error:
+        HijriDate(1445, 9, 1).format(lang)
+
+    message = str(error.value)
+    assert repr(lang) in message
+    assert "'en'" in message
+    assert "'ar'" in message
+
+
+@pytest.mark.parametrize(
+    "lang, arabic_digits, expected",
+    [
+        ("en", False, "1 Ramadan 1445 AH"),
+        ("ar", False, "1 رمضان 1445 هـ"),
+        ("en", True, "١ Ramadan ١٤٤٥ AH"),
+        ("ar", True, "١ رمضان ١٤٤٥ هـ"),
+    ],
+)
+def test_format_lang_preserves_supported_output(lang, arabic_digits, expected):
+    assert HijriDate(1445, 9, 1).format(lang, arabic_digits=arabic_digits) == expected
+
+
 def test_datetime_and_ordering():
     assert to_hijri(dt.datetime(2024, 7, 7, 23, 59)) == HijriDate(1446, 1, 1)
     assert HijriDate(1445, 9, 1) < HijriDate(1446, 1, 1)

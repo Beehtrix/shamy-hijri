@@ -95,11 +95,13 @@ class HijriDate:
         return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
 
     def format(self, lang: str = "en", arabic_digits: bool = False) -> str:
-        """'1 Ramadan 1445' or '١ رمضان ١٤٤٥ هـ'."""
+        """Format in English ('en') or Arabic ('ar'); raise ValueError otherwise."""
         if lang == "ar":
             s = f"{self.day} {self.month_name_ar} {self.year} هـ"
-        else:
+        elif lang == "en":
             s = f"{self.day} {self.month_name_en} {self.year} AH"
+        else:
+            raise ValueError(f"Unsupported language {lang!r}; expected 'en' or 'ar'")
         return s.translate(ARABIC_DIGITS) if arabic_digits else s
 
     def __str__(self) -> str:
