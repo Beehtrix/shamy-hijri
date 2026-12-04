@@ -26,6 +26,7 @@ PyPI = "https://pypi.org/project/shamy-hijri/"
 
 [tool.setuptools]
 packages = ["shamy_hijri"]
+package-data = { shamy_hijri = ["py.typed"] }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

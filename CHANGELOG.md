@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- A `py.typed` marker so type checkers use the package's annotations.
+
 ### Fixed
 - `HijriDate.format()` raises `ValueError` for languages other than `en` and `ar`.
 
