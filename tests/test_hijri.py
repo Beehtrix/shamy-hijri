@@ -218,3 +218,27 @@ def test_weekday():
     first, last = SUPPORTED_RANGE
     assert to_hijri(first).weekday() == first.weekday()
     assert to_hijri(last).weekday() == last.weekday()
+@pytest.mark.parametrize(
+    "month, day, en_plain, en_ar_digits, ar_plain, ar_ar_digits",
+    [
+        (1, 3, "3 Muharram 1445 AH", "٣ Muharram ١٤٤٥ AH", "3 محرم 1445 هـ", "٣ محرم ١٤٤٥ هـ"),
+        (2, 10, "10 Safar 1445 AH", "١٠ Safar ١٤٤٥ AH", "10 صفر 1445 هـ", "١٠ صفر ١٤٤٥ هـ"),
+        (3, 14, "14 Rabi' al-awwal 1445 AH", "١٤ Rabi' al-awwal ١٤٤٥ AH", "14 ربيع الأول 1445 هـ", "١٤ ربيع الأول ١٤٤٥ هـ"),
+        (4, 21, "21 Rabi' al-thani 1445 AH", "٢١ Rabi' al-thani ١٤٤٥ AH", "21 ربيع الآخر 1445 هـ", "٢١ ربيع الآخر ١٤٤٥ هـ"),
+        (5, 5, "5 Jumada al-awwal 1445 AH", "٥ Jumada al-awwal ١٤٤٥ AH", "5 جمادى الأولى 1445 هـ", "٥ جمادى الأولى ١٤٤٥ هـ"),
+        (6, 18, "18 Jumada al-thani 1445 AH", "١٨ Jumada al-thani ١٤٤٥ AH", "18 جمادى الآخرة 1445 هـ", "١٨ جمادى الآخرة ١٤٤٥ هـ"),
+        (7, 27, "27 Rajab 1445 AH", "٢٧ Rajab ١٤٤٥ AH", "27 رجب 1445 هـ", "٢٧ رجب ١٤٤٥ هـ"),
+        (8, 8, "8 Sha'ban 1445 AH", "٨ Sha'ban ١٤٤٥ AH", "8 شعبان 1445 هـ", "٨ شعبان ١٤٤٥ هـ"),
+        (9, 1, "1 Ramadan 1445 AH", "١ Ramadan ١٤٤٥ AH", "1 رمضان 1445 هـ", "١ رمضان ١٤٤٥ هـ"),
+        (10, 19, "19 Shawwal 1445 AH", "١٩ Shawwal ١٤٤٥ AH", "19 شوال 1445 هـ", "١٩ شوال ١٤٤٥ هـ"),
+        (11, 25, "25 Dhu al-Qi'dah 1445 AH", "٢٥ Dhu al-Qi'dah ١٤٤٥ AH", "25 ذو القعدة 1445 هـ", "٢٥ ذو القعدة ١٤٤٥ هـ"),
+        (12, 29, "29 Dhu al-Hijjah 1445 AH", "٢٩ Dhu al-Hijjah ١٤٤٥ AH", "29 ذو الحجة 1445 هـ", "٢٩ ذو الحجة ١٤٤٥ هـ"),
+    ],
+)
+def test_format_every_month_1445(month, day, en_plain, en_ar_digits, ar_plain, ar_ar_digits):
+    d = HijriDate(1445, month, day)
+    assert d.format("en", arabic_digits=False) == en_plain
+    assert d.format("en", arabic_digits=True) == en_ar_digits
+    assert d.format("ar", arabic_digits=False) == ar_plain
+    assert d.format("ar", arabic_digits=True) == ar_ar_digits
+
