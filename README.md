@@ -69,7 +69,7 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 | `HijriDate.from_iso(value)` | `HijriDate` | Parses `"1445-09-01"` (the `isoformat()` shape); raises `ValueError` otherwise. |
 | `month_length(year, month)` | `int` | 29 or 30 (28 or 31 only in pre-1356 AH historical data). |
 | `year_length(year)` | `int` | 353-355 days. |
-| `is_valid(year, month, day)` | `bool` | Never raises. |
+| `is_valid(year, month, day)` | `bool` | Never raises. Non-`int` arguments (including `bool`) return `False`. |
 | `today()` | `HijriDate` | Today in the local timezone. |
 | `SUPPORTED_RANGE` | `(date, date)` | `(1924-08-01, 2077-11-16)`. |
 | `MONTHS_AR`, `MONTHS_EN`, `WEEKDAYS_AR`, `WEEKDAYS_EN` | tuples | Index 0 is Muharram / Monday. |

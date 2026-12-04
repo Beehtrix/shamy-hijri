@@ -57,6 +57,15 @@ def test_validation():
     with pytest.raises(ValueError):
         to_hijri(dt.date(2100, 1, 1))
 
+@pytest.mark.parametrize("args", [
+    ("1445", 9, 1),
+    (None, 9, 1),
+    (1445.0, 9, 1.5),
+    (True, 9, 1),
+])
+def test_is_valid_returns_false_for_non_int_args(args):
+    assert is_valid(*args) is False
+
 def test_formatting_and_names():
     h = to_hijri(dt.date(2024, 3, 11))
     assert h.format() == "1 Ramadan 1445 AH"

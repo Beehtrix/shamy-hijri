@@ -44,6 +44,8 @@ def year_length(year: int) -> int:
 
 
 def is_valid(year: int, month: int, day: int) -> bool:
+    if not all(type(v) is int for v in (year, month, day)):
+        return False
     try:
         return 1 <= day <= month_length(year, month)
     except ValueError:
