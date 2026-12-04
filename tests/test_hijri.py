@@ -57,6 +57,13 @@ def test_validation():
     with pytest.raises(ValueError):
         to_hijri(dt.date(2100, 1, 1))
 
+
+@pytest.mark.parametrize("bad", ["2024-03-11", None])
+def test_to_hijri_type(bad):
+    with pytest.raises(TypeError, match="datetime.date"):
+        to_hijri(bad)
+
+
 @pytest.mark.parametrize("args", [
     ("1445", 9, 1),
     (None, 9, 1),

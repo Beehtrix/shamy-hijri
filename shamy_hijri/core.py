@@ -127,6 +127,8 @@ def to_gregorian(year: int, month: int, day: int) -> _dt.date:
 def to_hijri(d: _dt.date) -> HijriDate:
     if isinstance(d, _dt.datetime):
         d = d.date()
+    if not isinstance(d, _dt.date):
+        raise TypeError(f"to_hijri() needs a datetime.date or datetime.datetime, got {type(d).__name__}")
     o = d.toordinal()
     if not (_STARTS[0] <= o <= _END):
         raise ValueError(f"Date outside supported range {SUPPORTED_RANGE[0]}..{SUPPORTED_RANGE[1]}: {d}")
