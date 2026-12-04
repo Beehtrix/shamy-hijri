@@ -211,3 +211,9 @@ def test_add_days_forward_outside_supported_range_raises():
 def test_add_days_backward_outside_supported_range_raises():
     with pytest.raises(ValueError):
         HijriDate(1343, 1, 1).add_days(-1)
+
+
+def test_repr():
+    expected = "HijriDate(year=1445, month=9, day=1)"
+    assert repr(HijriDate(1445, 9, 1)) == expected
+    assert repr(to_hijri(dt.date(2024, 3, 11))) == expected
