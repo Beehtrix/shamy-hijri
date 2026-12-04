@@ -61,6 +61,7 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 | `to_gregorian(year, month, day)` | `datetime.date` | Raises `ValueError` for invalid or unsupported dates. |
 | `HijriDate(year, month, day)` | `HijriDate` | Validates on construction; frozen dataclass, so it compares and sorts. |
 | `HijriDate.from_gregorian(date)` | `HijriDate` | Same as `to_hijri`. |
+| `HijriDate.add_days(n)` | `HijriDate` | A new date `n` days away; negative `n` goes backwards. Raises `ValueError` outside the supported range. |
 | `HijriDate.to_gregorian()` | `datetime.date` | |
 | `HijriDate.format(lang="en", arabic_digits=False)` | `str` | `"1 Ramadan 1445 AH"` or `"١ رمضان ١٤٤٥ هـ"`. |
 | `HijriDate.isoformat()` / `str(h)` | `str` | `"1445-09-01"`. |

@@ -184,3 +184,23 @@ def test_from_iso_parses_and_roundtrips():
 def test_from_iso_rejects_invalid(value):
     with pytest.raises(ValueError):
         HijriDate.from_iso(value)
+
+def test_add_days_crosses_month_end():
+    d = HijriDate(1445, 9, month_length(1445, 9))
+    assert d.add_days(1) == HijriDate(1445, 10, 1)
+
+def test_add_days_backwards_across_year_start():
+    d = HijriDate(1446, 1, 1)
+    assert d.add_days(-1) == HijriDate(1445, 12, month_length(1445, 12))
+
+def test_add_days_zero_returns_equal_date():
+    d = HijriDate(1445, 9, 15)
+    assert d.add_days(0) == d
+
+def test_add_days_forward_outside_supported_range_raises():
+    with pytest.raises(ValueError):
+        HijriDate(1500, 12, 1).add_days(60)
+
+def test_add_days_backward_outside_supported_range_raises():
+    with pytest.raises(ValueError):
+        HijriDate(1343, 1, 1).add_days(-1)
