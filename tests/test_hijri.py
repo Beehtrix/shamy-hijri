@@ -145,6 +145,17 @@ def test_year_lengths_are_354_or_355_except_known_irregular():
     assert seen_irregular == KNOWN_IRREGULAR_YEARS
 
 
+@pytest.mark.parametrize("year", [FIRST_YEAR - 1, LAST_YEAR + 1])
+def test_year_length_range(year):
+    with pytest.raises(ValueError, match="year"):
+        year_length(year)
+
+
+def test_year_length_range_boundaries():
+    assert year_length(FIRST_YEAR) in (353, 354, 355, 356)
+    assert year_length(LAST_YEAR) in (353, 354, 355, 356)
+
+
 def test_from_iso_parses_and_roundtrips():
     assert HijriDate.from_iso("1445-09-01") == HijriDate(1445, 9, 1)
     d, end = SUPPORTED_RANGE

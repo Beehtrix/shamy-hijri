@@ -40,6 +40,8 @@ def month_length(year: int, month: int) -> int:
 
 
 def year_length(year: int) -> int:
+    if not (FIRST_YEAR <= year <= LAST_YEAR):
+        raise ValueError(f"Hijri year out of supported range {FIRST_YEAR}-{LAST_YEAR}: {year}")
     return sum(month_length(year, m) for m in range(1, 13))
 
 
