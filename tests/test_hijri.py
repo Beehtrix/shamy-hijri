@@ -211,3 +211,10 @@ def test_add_days_forward_outside_supported_range_raises():
 def test_add_days_backward_outside_supported_range_raises():
     with pytest.raises(ValueError):
         HijriDate(1343, 1, 1).add_days(-1)
+
+
+def test_weekday():
+    assert HijriDate(1445, 9, 1).weekday() == 0
+    first, last = SUPPORTED_RANGE
+    assert to_hijri(first).weekday() == first.weekday()
+    assert to_hijri(last).weekday() == last.weekday()

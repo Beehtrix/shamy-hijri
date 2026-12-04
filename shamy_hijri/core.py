@@ -95,6 +95,10 @@ class HijriDate:
     def weekday_name_en(self) -> str:
         return WEEKDAYS_EN[self.to_gregorian().weekday()]
 
+    def weekday(self) -> int:
+        """Day of the week as an integer, where Monday is 0 and Sunday is 6."""
+        return self.to_gregorian().weekday()
+
     def isoformat(self) -> str:
         return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
 

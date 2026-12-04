@@ -67,6 +67,7 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 | `HijriDate.isoformat()` / `str(h)` | `str` | `"1445-09-01"`. |
 | `HijriDate.month_name_ar` / `month_name_en` | `str` | |
 | `HijriDate.weekday_name_ar` / `weekday_name_en` | `str` | |
+| `HijriDate.weekday()` | `int` | Monday is 0 and Sunday is 6, like `datetime.date.weekday()`. |
 | `HijriDate.from_iso(value)` | `HijriDate` | Parses `"1445-09-01"` (the `isoformat()` shape); raises `ValueError` otherwise. |
 | `month_length(year, month)` | `int` | 29 or 30 (28 or 31 only in pre-1356 AH historical data). |
 | `year_length(year)` | `int` | 353-355 days. |
