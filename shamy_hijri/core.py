@@ -40,10 +40,14 @@ def month_length(year: int, month: int) -> int:
 
 
 def year_length(year: int) -> int:
+    if not (FIRST_YEAR <= year <= LAST_YEAR):
+        raise ValueError(f"Hijri year out of supported range {FIRST_YEAR}-{LAST_YEAR}: {year}")
     return sum(month_length(year, m) for m in range(1, 13))
 
 
 def is_valid(year: int, month: int, day: int) -> bool:
+    if not all(type(v) is int for v in (year, month, day)):
+        return False
     try:
         return 1 <= day <= month_length(year, month)
     except ValueError:
@@ -93,6 +97,12 @@ class HijriDate:
 
     def isoformat(self) -> str:
         return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
+
+    def add_days(self, n: int) -> "HijriDate":
+        """A new HijriDate n days away; negative n goes backwards.
+
+        Raises ValueError outside the supported range, like to_hijri does."""
+        return to_hijri(self.to_gregorian() + _dt.timedelta(days=n))
 
     def format(self, lang: str = "en", arabic_digits: bool = False) -> str:
         """Format in English ('en') or Arabic ('ar'); raise ValueError otherwise."""

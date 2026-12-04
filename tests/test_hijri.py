@@ -57,10 +57,33 @@ def test_validation():
     with pytest.raises(ValueError):
         to_hijri(dt.date(2100, 1, 1))
 
+
 @pytest.mark.parametrize("bad", ["2024-03-11", None])
 def test_to_hijri_type(bad):
     with pytest.raises(TypeError, match="datetime.date"):
         to_hijri(bad)
+
+
+@pytest.mark.parametrize("args", [
+    ("1445", 9, 1),
+    (None, 9, 1),
+    (1445.0, 9, 1.5),
+    (True, 9, 1),
+])
+def test_is_valid_returns_false_for_non_int_args(args):
+    assert is_valid(*args) is False
+
+
+@pytest.mark.parametrize("day", [1.0, 1.5])
+def test_float_day_rejected(day):
+    with pytest.raises(ValueError, match="Invalid or unsupported Hijri date"):
+        HijriDate(1445, 9, day)
+
+
+def test_int_day_still_builds_and_converts():
+    h = HijriDate(1445, 9, 1)
+    assert h.to_gregorian() == dt.date(2024, 3, 11)
+    assert str(h) == "1445-09-01"
 
 def test_formatting_and_names():
     h = to_hijri(dt.date(2024, 3, 11))
@@ -141,6 +164,17 @@ def test_year_lengths_are_354_or_355_except_known_irregular():
     assert seen_irregular == KNOWN_IRREGULAR_YEARS
 
 
+@pytest.mark.parametrize("year", [FIRST_YEAR - 1, LAST_YEAR + 1])
+def test_year_length_range(year):
+    with pytest.raises(ValueError, match="year"):
+        year_length(year)
+
+
+def test_year_length_range_boundaries():
+    assert year_length(FIRST_YEAR) in (353, 354, 355, 356)
+    assert year_length(LAST_YEAR) in (353, 354, 355, 356)
+
+
 def test_from_iso_parses_and_roundtrips():
     assert HijriDate.from_iso("1445-09-01") == HijriDate(1445, 9, 1)
     d, end = SUPPORTED_RANGE
@@ -157,3 +191,23 @@ def test_from_iso_parses_and_roundtrips():
 def test_from_iso_rejects_invalid(value):
     with pytest.raises(ValueError):
         HijriDate.from_iso(value)
+
+def test_add_days_crosses_month_end():
+    d = HijriDate(1445, 9, month_length(1445, 9))
+    assert d.add_days(1) == HijriDate(1445, 10, 1)
+
+def test_add_days_backwards_across_year_start():
+    d = HijriDate(1446, 1, 1)
+    assert d.add_days(-1) == HijriDate(1445, 12, month_length(1445, 12))
+
+def test_add_days_zero_returns_equal_date():
+    d = HijriDate(1445, 9, 15)
+    assert d.add_days(0) == d
+
+def test_add_days_forward_outside_supported_range_raises():
+    with pytest.raises(ValueError):
+        HijriDate(1500, 12, 1).add_days(60)
+
+def test_add_days_backward_outside_supported_range_raises():
+    with pytest.raises(ValueError):
+        HijriDate(1343, 1, 1).add_days(-1)

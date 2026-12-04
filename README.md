@@ -61,6 +61,7 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 | `to_gregorian(year, month, day)` | `datetime.date` | Raises `ValueError` for invalid or unsupported dates. |
 | `HijriDate(year, month, day)` | `HijriDate` | Validates on construction; frozen dataclass, so it compares and sorts. |
 | `HijriDate.from_gregorian(date)` | `HijriDate` | Same as `to_hijri`. |
+| `HijriDate.add_days(n)` | `HijriDate` | A new date `n` days away; negative `n` goes backwards. Raises `ValueError` outside the supported range. |
 | `HijriDate.to_gregorian()` | `datetime.date` | |
 | `HijriDate.format(lang="en", arabic_digits=False)` | `str` | `"1 Ramadan 1445 AH"` or `"١ رمضان ١٤٤٥ هـ"`. |
 | `HijriDate.isoformat()` / `str(h)` | `str` | `"1445-09-01"`. |
@@ -69,7 +70,7 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 | `HijriDate.from_iso(value)` | `HijriDate` | Parses `"1445-09-01"` (the `isoformat()` shape); raises `ValueError` otherwise. |
 | `month_length(year, month)` | `int` | 29 or 30 (28 or 31 only in pre-1356 AH historical data). |
 | `year_length(year)` | `int` | 353-355 days. |
-| `is_valid(year, month, day)` | `bool` | Never raises. |
+| `is_valid(year, month, day)` | `bool` | Never raises. Non-`int` arguments (including `bool`) return `False`. |
 | `today()` | `HijriDate` | Today in the local timezone. |
 | `SUPPORTED_RANGE` | `(date, date)` | `(1924-08-01, 2077-11-16)`. |
 | `MONTHS_AR`, `MONTHS_EN`, `WEEKDAYS_AR`, `WEEKDAYS_EN` | tuples | Index 0 is Muharram / Monday. |
