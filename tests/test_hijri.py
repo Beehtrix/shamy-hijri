@@ -284,3 +284,9 @@ def test_out_of_range_lengths(fn, args):
     with pytest.raises(ValueError):
         fn(*args)
 
+
+def test_supported_range():
+    assert SUPPORTED_RANGE == (dt.date(1924, 8, 1), dt.date(2077, 11, 16))
+    assert to_hijri(SUPPORTED_RANGE[0]) == HijriDate(1343, 1, 1)
+    assert to_hijri(SUPPORTED_RANGE[1]) == HijriDate(1500, 12, month_length(1500, 12))
+
