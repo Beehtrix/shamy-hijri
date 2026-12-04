@@ -247,4 +247,8 @@ def test_year_rollover_1445_to_1446():
     last_greg = to_gregorian(1445, 12, last_day)
     assert last_greg == dt.date(2024, 7, 6)
     assert to_hijri(last_greg + dt.timedelta(days=1)) == HijriDate(1446, 1, 1)
+def test_repr():
+    expected = "HijriDate(year=1445, month=9, day=1)"
+    assert repr(HijriDate(1445, 9, 1)) == expected
+    assert repr(to_hijri(dt.date(2024, 3, 11))) == expected
 
