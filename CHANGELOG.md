@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - A `py.typed` marker so type checkers use the package's annotations.
+- `HijriDate.weekday()` returns the day of the week as an integer, Monday 0 through Sunday 6, matching `datetime.date.weekday()`. Contributed by [@sumitkhond111-del](https://github.com/sumitkhond111-del) in #50.
 
 ### Fixed
 - `HijriDate.format()` raises `ValueError` for languages other than `en` and `ar`.
