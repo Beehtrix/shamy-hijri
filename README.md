@@ -57,7 +57,7 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 
 | Function / attribute | Returns | Notes |
 | --- | --- | --- |
-| `to_hijri(date_or_datetime)` | `HijriDate` | Raises `ValueError` outside the supported range. |
+| `to_hijri(date_or_datetime)` | `HijriDate` | Raises `TypeError` for arguments that are not a `date` or `datetime`, and `ValueError` outside the supported range. |
 | `to_gregorian(year, month, day)` | `datetime.date` | Raises `ValueError` for invalid or unsupported dates. |
 | `HijriDate(year, month, day)` | `HijriDate` | Validates on construction; frozen dataclass, so it compares and sorts. |
 | `HijriDate.from_gregorian(date)` | `HijriDate` | Same as `to_hijri`. |

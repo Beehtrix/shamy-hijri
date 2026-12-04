@@ -57,6 +57,11 @@ def test_validation():
     with pytest.raises(ValueError):
         to_hijri(dt.date(2100, 1, 1))
 
+@pytest.mark.parametrize("bad", ["2024-03-11", None])
+def test_to_hijri_type(bad):
+    with pytest.raises(TypeError, match="datetime.date"):
+        to_hijri(bad)
+
 def test_formatting_and_names():
     h = to_hijri(dt.date(2024, 3, 11))
     assert h.format() == "1 Ramadan 1445 AH"
