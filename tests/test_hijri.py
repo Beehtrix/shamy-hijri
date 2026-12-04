@@ -255,3 +255,19 @@ def test_repr():
     assert repr(HijriDate(1445, 9, 1)) == expected
     assert repr(to_hijri(dt.date(2024, 3, 11))) == expected
 
+
+@pytest.mark.parametrize(
+    "fn,args",
+    [
+        (month_length, (1445, 0)),
+        (month_length, (1445, 13)),
+        (month_length, (1342, 1)),
+        (month_length, (1501, 1)),
+        (year_length, (1342,)),
+        (year_length, (1501,)),
+    ],
+)
+def test_out_of_range_lengths(fn, args):
+    with pytest.raises(ValueError):
+        fn(*args)
+
