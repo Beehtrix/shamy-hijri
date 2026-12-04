@@ -66,6 +66,18 @@ def test_validation():
 def test_is_valid_returns_false_for_non_int_args(args):
     assert is_valid(*args) is False
 
+
+@pytest.mark.parametrize("day", [1.0, 1.5])
+def test_float_day_rejected(day):
+    with pytest.raises(ValueError, match="Invalid or unsupported Hijri date"):
+        HijriDate(1445, 9, day)
+
+
+def test_int_day_still_builds_and_converts():
+    h = HijriDate(1445, 9, 1)
+    assert h.to_gregorian() == dt.date(2024, 3, 11)
+    assert str(h) == "1445-09-01"
+
 def test_formatting_and_names():
     h = to_hijri(dt.date(2024, 3, 11))
     assert h.format() == "1 Ramadan 1445 AH"
