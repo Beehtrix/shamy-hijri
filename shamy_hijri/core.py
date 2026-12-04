@@ -98,6 +98,12 @@ class HijriDate:
     def isoformat(self) -> str:
         return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
 
+    def add_days(self, n: int) -> "HijriDate":
+        """A new HijriDate n days away; negative n goes backwards.
+
+        Raises ValueError outside the supported range, like to_hijri does."""
+        return to_hijri(self.to_gregorian() + _dt.timedelta(days=n))
+
     def format(self, lang: str = "en", arabic_digits: bool = False) -> str:
         """Format in English ('en') or Arabic ('ar'); raise ValueError otherwise."""
         if lang == "ar":
