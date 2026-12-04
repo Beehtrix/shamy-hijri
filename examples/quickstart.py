@@ -1,7 +1,12 @@
 """Small tour of shamy-hijri. Run: python examples/quickstart.py"""
 import datetime as dt
+import os
+import sys
 
-from shamy_hijri import HijriDate, month_length, to_gregorian, to_hijri
+# Let the example run straight from a clone, without installing the package first.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from shamy_hijri import HijriDate, month_length, to_gregorian, to_hijri  # noqa: E402
 
 d = dt.date(2024, 3, 11)
 h = to_hijri(d)
