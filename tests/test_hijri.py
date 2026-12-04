@@ -2,7 +2,7 @@ import datetime as dt
 import warnings
 import pytest
 from shamy_hijri import (HijriDate, to_hijri, to_gregorian, month_length, year_length,
-                         is_valid, SUPPORTED_RANGE)
+                         is_valid, today, SUPPORTED_RANGE)
 
 # Reference dates (official Umm al-Qura / widely published)
 REFERENCE = [
@@ -249,6 +249,19 @@ def test_year_rollover_1445_to_1446():
     last_greg = to_gregorian(1445, 12, last_day)
     assert last_greg == dt.date(2024, 7, 6)
     assert to_hijri(last_greg + dt.timedelta(days=1)) == HijriDate(1446, 1, 1)
+
+def test_today_matches_to_hijri_of_date_today():
+    before = dt.date.today()
+    result = today()
+    after = dt.date.today()
+    assert result in (to_hijri(before), to_hijri(after))
+
+
+def test_today_returns_hijri_date_that_roundtrips():
+    h = today()
+    assert isinstance(h, HijriDate)
+    assert to_hijri(h.to_gregorian()) == h
+
 
 def test_repr():
     expected = "HijriDate(year=1445, month=9, day=1)"
