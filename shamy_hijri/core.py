@@ -56,6 +56,8 @@ def is_valid(year: int, month: int, day: int) -> bool:
 
 @dataclass(frozen=True, order=True)
 class HijriDate:
+    """Immutable Umm al-Qura Hijri date, validated on construction; raises ValueError for invalid or unsupported dates."""
+
     year: int
     month: int
     day: int
@@ -65,10 +67,12 @@ class HijriDate:
             raise ValueError(f"Invalid or unsupported Hijri date: {self.year}-{self.month}-{self.day}")
 
     def to_gregorian(self) -> _dt.date:
+        """Convert this Hijri date to the corresponding datetime.date."""
         return to_gregorian(self.year, self.month, self.day)
 
     @classmethod
     def from_gregorian(cls, d: _dt.date) -> "HijriDate":
+        """Construct a HijriDate from a datetime.date or datetime.datetime."""
         return to_hijri(d)
 
     @classmethod
@@ -81,18 +85,22 @@ class HijriDate:
 
     @property
     def month_name_ar(self) -> str:
+        """Arabic month name, such as 'رمضان'."""
         return MONTHS_AR[self.month - 1]
 
     @property
     def month_name_en(self) -> str:
+        """English month name, such as 'Ramadan'."""
         return MONTHS_EN[self.month - 1]
 
     @property
     def weekday_name_ar(self) -> str:
+        """Arabic weekday name, such as 'الاثنين'."""
         return WEEKDAYS_AR[self.to_gregorian().weekday()]
 
     @property
     def weekday_name_en(self) -> str:
+        """English weekday name, such as 'Monday'."""
         return WEEKDAYS_EN[self.to_gregorian().weekday()]
 
     def weekday(self) -> int:
@@ -100,6 +108,7 @@ class HijriDate:
         return self.to_gregorian().weekday()
 
     def isoformat(self) -> str:
+        """Format as 'YYYY-MM-DD'."""
         return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
 
     def add_days(self, n: int) -> "HijriDate":
