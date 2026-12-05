@@ -28,7 +28,7 @@ datetime.date(2024, 7, 7)
 ## Install
 
 ```bash
-pip install shamy-hijri
+uv add shamy-hijri    # or: pip install shamy-hijri
 ```
 
 Python 3.8 or newer. Nothing else is required.
@@ -85,13 +85,18 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 
 ## Development
 
+The project is managed with [uv](https://docs.astral.sh/uv/).
+
 ```bash
 git clone https://github.com/omarelshamy25x/shamy-hijri.git
 cd shamy-hijri
-pip install -e .
-pip install pytest hijri-converter
-pytest -q
+uv sync
+uv run pytest -q
 ```
+
+`uv sync` creates `.venv`, installs the package in editable mode and adds the test
+dependencies (`pytest` and `hijri-converter`) at the versions pinned in `uv.lock`.
+`uv build` produces the sdist and wheel.
 
 The test suite walks every day in the supported range, so it takes a few seconds.
 
@@ -100,7 +105,7 @@ The test suite walks every day in the supported range, so it takes a few seconds
 Contributions are welcome, including small ones. You do not need to ask first.
 
 1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-hijri/labels/good%20first%20issue) and comment that you are taking it.
-2. Fork the repo and install it with `pip install -e .`, then run `python -m pytest`.
+2. Fork the repo, run `uv sync`, then run `uv run pytest`.
 3. Make one focused change with a test, and open a pull request that says what it changes and why.
 
 Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests.

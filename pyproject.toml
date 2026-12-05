@@ -1,19 +1,19 @@
 [build-system]
-requires = ["setuptools>=61"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
 
 [project]
 name = "shamy-hijri"
 version = "0.1.3"
 description = "Umm al-Qura (Hijri) date conversion, dependency-free. By Omar Elshamy."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Omar Elshamy" }]
 requires-python = ">=3.8"
 keywords = ["hijri", "umm al-qura", "islamic calendar", "arabic", "dates"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Natural Language :: Arabic",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -24,9 +24,13 @@ Homepage = "https://github.com/omarelshamy25x/shamy-hijri"
 Source = "https://github.com/omarelshamy25x/shamy-hijri"
 PyPI = "https://pypi.org/project/shamy-hijri/"
 
-[tool.setuptools]
-packages = ["shamy_hijri"]
-package-data = { shamy_hijri = ["py.typed"] }
+[dependency-groups]
+dev = ["pytest>=7", "hijri-converter>=2.3"]
+
+[tool.uv.build-backend]
+# The package lives at the repository root rather than under src/.
+module-root = ""
+module-name = "shamy_hijri"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

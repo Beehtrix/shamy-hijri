@@ -12,6 +12,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `HijriDate.weekday()` returns the day of the week as an integer, Monday 0 through Sunday 6, matching `datetime.date.weekday()`. Contributed by [@sumitkhond111-del](https://github.com/sumitkhond111-del) in #50.
 - Tests for `today()`: it matches `to_hijri(datetime.date.today())` (tolerating a midnight boundary) and returns a `HijriDate` that roundtrips.
 
+### Changed
+- The project is now managed with [uv](https://docs.astral.sh/uv/): test dependencies live in the `dev` group of `[dependency-groups]`, `uv.lock` pins them, and CI runs `uv sync --locked` plus `uv run pytest`. The build backend moved from setuptools to `uv_build`; the published sdist and wheel carry the same files as before, with the licence declared as the SPDX expression `MIT`. The package itself still has no runtime dependencies, and `pip install shamy-hijri` is unchanged.
+
 ### Fixed
 - `HijriDate.format()` raises `ValueError` for languages other than `en` and `ar`.
 
