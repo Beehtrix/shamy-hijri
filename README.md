@@ -53,6 +53,19 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 
 `to_hijri()` also accepts a `datetime`; the time part is ignored.
 
+### Sorting and comparing
+
+```python
+>>> from shamy_hijri import HijriDate
+>>> early = HijriDate(1445, 9, 1)
+>>> middle = HijriDate(1445, 10, 1)
+>>> late = HijriDate(1446, 1, 1)
+>>> sorted([late, early, middle])
+[HijriDate(year=1445, month=9, day=1), HijriDate(year=1445, month=10, day=1), HijriDate(year=1446, month=1, day=1)]
+>>> print(min(late, early))
+1445-09-01
+```
+
 ## بداية سريعة
 
 ```python
