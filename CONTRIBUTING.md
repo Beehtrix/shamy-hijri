@@ -7,7 +7,8 @@ keep that promise are welcome.
 ## The rules that matter
 
 1. **No dependencies.** Not runtime, not optional. `pyproject.toml` has no `dependencies`
-   and it should stay that way. Test-only tools are fine.
+   and it should stay that way. Test-only tools are fine: add them to the `dev` group in
+   `[dependency-groups]` and commit the updated `uv.lock` (`uv lock`) with the change.
 2. **Python 3.8 or newer.** CI runs the suite on 3.8 through 3.13, so a change that only
    works on 3.10+ will fail.
 3. **Tests come with the change.** Behaviour changes and new functions need a test in
@@ -18,14 +19,17 @@ keep that promise are welcome.
 
 ## Setting up
 
+The project is managed with [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
 ```bash
 git clone https://github.com/omarelshamy25x/shamy-hijri.git
 cd shamy-hijri
-python3 -m venv .venv && . .venv/bin/activate
-pip install -e .
-pip install pytest hijri-converter
-pytest -q
+uv sync
+uv run pytest -q
 ```
+
+`uv sync` creates `.venv`, installs the package in editable mode and adds the test
+dependencies at the versions pinned in `uv.lock`.
 
 `hijri-converter` (the former name of hijridate) is only used by one comparison test, which skips if it is not installed.
 The month table here is derived from hijridate's, so that test is not an independent check
