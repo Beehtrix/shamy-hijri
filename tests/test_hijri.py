@@ -290,3 +290,13 @@ def test_supported_range():
     assert to_hijri(SUPPORTED_RANGE[0]) == HijriDate(1343, 1, 1)
     assert to_hijri(SUPPORTED_RANGE[1]) == HijriDate(1500, 12, month_length(1500, 12))
 
+
+def test_hijri_date_hash_and_equality():
+    d1 = HijriDate(1445, 9, 1)
+    d2 = HijriDate(1445, 9, 1)
+    d3 = HijriDate(1445, 9, 2)
+    assert hash(d1) == hash(d2)
+    assert len({d1, d2}) == 1
+    assert {d1: "ramadan"}[d2] == "ramadan"
+    assert d1 != d3
+
