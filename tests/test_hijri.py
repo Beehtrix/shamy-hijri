@@ -290,3 +290,30 @@ def test_supported_range():
     assert to_hijri(SUPPORTED_RANGE[0]) == HijriDate(1343, 1, 1)
     assert to_hijri(SUPPORTED_RANGE[1]) == HijriDate(1500, 12, month_length(1500, 12))
 
+
+def test_example_age_in_hijri_cli():
+    import pathlib
+    import subprocess
+    import sys
+
+    script = pathlib.Path(__file__).resolve().parent.parent / "examples" / "age_in_hijri.py"
+
+    # Default run (no arguments) uses the built-in sample date.
+    res_default = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
+    assert res_default.returncode == 0, res_default.stderr
+    assert "Birth date: 1995-07-15" in res_default.stdout
+    assert "Hijri age:" in res_default.stdout
+
+    # Explicit YYYY-MM-DD argument.
+    res_arg = subprocess.run([sys.executable, str(script), "2000-01-01"], capture_output=True, text=True)
+    assert res_arg.returncode == 0, res_arg.stderr
+    assert "Birth date: 2000-01-01" in res_arg.stdout
+    assert "Hijri age:" in res_arg.stdout
+
+    # Birth date after today fails with a clear error.
+    future = (dt.date.today() + dt.timedelta(days=1)).isoformat()
+    res_future = subprocess.run([sys.executable, str(script), future], capture_output=True, text=True)
+    assert res_future.returncode != 0
+    assert "future" in res_future.stderr.lower()
+
+
