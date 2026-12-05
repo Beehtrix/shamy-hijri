@@ -53,6 +53,29 @@ print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 
 `to_hijri()` also accepts a `datetime`; the time part is ignored.
 
+## بداية سريعة
+
+```python
+>>> import datetime as dt
+>>> from shamy_hijri import to_hijri, to_gregorian
+>>> to_hijri(dt.date(2024, 3, 11))
+HijriDate(year=1445, month=9, day=1)
+>>> to_gregorian(1446, 1, 1)
+datetime.date(2024, 7, 7)
+```
+
+التحويل في الاتجاهين بين التاريخ الهجري (أم القرى) والميلادي، مع أسماء الشهور والأيام بالعربية.
+
+## Examples
+
+Runnable scripts live in [`examples/`](examples/):
+
+- `quickstart.py` — convert a date both ways and print the Arabic and English names.
+- `month_calendar.py` — print one Hijri month as a Monday-first weekly grid.
+- `age_in_hijri.py` — a Gregorian birth date and the Hijri age today.
+
+Run any of them with `python examples/quickstart.py` from the repo root.
+
 ## API
 
 | Function / attribute | Returns | Notes |
@@ -104,11 +127,11 @@ The test suite walks every day in the supported range, so it takes a few seconds
 
 Contributions are welcome, including small ones. You do not need to ask first.
 
-1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-hijri/labels/good%20first%20issue) and comment that you are taking it.
+1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-hijri/labels/good%20first%20issue) and comment that you are taking it. One account holds at most three claimed issues at a time; the rest stay open until those are done.
 2. Fork the repo, run `uv sync`, then run `uv run pytest`.
 3. Make one focused change with a test, and open a pull request that says what it changes and why.
 
-Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests.
+Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests. What changed between versions is in [CHANGELOG.md](CHANGELOG.md).
 
 
 ## License
