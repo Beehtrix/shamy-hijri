@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Regression test verifying equal `HijriDate` instances hash identically and work as dict keys and set members (#21).
 - A [monthly calendar example](examples/month_calendar.py) that prints a Monday-first grid for a Hijri month.
 - Regression test pinning `SUPPORTED_RANGE` to `(1924-08-01, 2077-11-16)` and verifying both endpoints convert to `1343-01-01` and the last day of `1500-12` (#22).
 - Parametrized regression test verifying `month_length()` and `year_length()` raise `ValueError` for out-of-range years and months (#23).
