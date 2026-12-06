@@ -326,3 +326,8 @@ def test_example_age_in_hijri_cli():
     assert res_future.returncode != 0
     assert "future" in res_future.stderr.lower()
 
+def test_to_hijri_datetime_uses_date_part():
+    moment = dt.datetime(2024, 3, 11, 23, 59)
+    assert to_hijri(moment) == to_hijri(dt.date(2024, 3, 11))
+    assert to_hijri(moment) == HijriDate(1445, 9, 1)
+
