@@ -50,6 +50,9 @@ print(to_gregorian(1446, 1, 1))              # 2024-07-07
 print(HijriDate(1445, 9, 1).to_gregorian())  # 2024-03-11
 print(HijriDate.from_gregorian(dt.date(2024, 7, 7)))  # 1446-01-01
 print((HijriDate(1446, 1, 1) - HijriDate(1445, 9, 1)).days)  # 118
+print(h.shift(30))                           # 1445-10-01
+print(h + dt.timedelta(days=30))             # 1445-10-01
+print(h - dt.timedelta(days=1))              # 1445-08-29
 ```
 
 `to_hijri()` also accepts a `datetime`; the time part is ignored.
@@ -114,7 +117,9 @@ Local moon sighting can differ by a day. Regenerate the table with
 | `to_gregorian(year, month, day)` | `datetime.date` | Raises `ValueError` for invalid or unsupported dates. |
 | `HijriDate(year, month, day)` | `HijriDate` | Validates on construction; frozen dataclass, so it compares and sorts. |
 | `HijriDate.from_gregorian(date)` | `HijriDate` | Same as `to_hijri`. |
+| `HijriDate.shift(days)` | `HijriDate` | A new date shifted by `days`; negative values go backwards. Raises `ValueError` outside the supported range. |
 | `HijriDate.add_days(n)` | `HijriDate` | A new date `n` days away; negative `n` goes backwards. Raises `ValueError` outside the supported range. |
+| `h + delta` / `h - delta` | `HijriDate` | Shift by a `datetime.timedelta` via `shift()`. Raises `ValueError` outside the supported range. |
 | `a - b` (`HijriDate.__sub__`) | `datetime.timedelta` | Difference between two `HijriDate` instances; `(a - b).days` is negative when `a < b`. |
 | `HijriDate.to_gregorian()` | `datetime.date` | |
 | `HijriDate.format(lang="en", arabic_digits=False)` | `str` | `"1 Ramadan 1445 AH"` or `"١ رمضان ١٤٤٥ هـ"`. |
