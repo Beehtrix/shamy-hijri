@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Documentation
 - Generate a reproducible Ramadan and Eid date table for 1445–1450 AH from the embedded calendar (#46).
+- README examples for sorting and comparing Hijri dates (#28).
 
 ### Added
 - Tests for month/weekday name tuple lengths and English/Arabic names over a complete week (#24).
