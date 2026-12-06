@@ -80,6 +80,16 @@ datetime.date(2024, 7, 7)
 
 التحويل في الاتجاهين بين التاريخ الهجري (أم القرى) والميلادي، مع أسماء الشهور والأيام بالعربية.
 
+## Command line
+
+```bash
+python -m shamy_hijri 1445-09-01             # -> 2024-03-11
+python -m shamy_hijri --today                # -> today in both calendars
+python -m shamy_hijri --gregorian 2024-03-11 # -> 1445-09-01
+```
+
+Invalid or out-of-range dates print an error message to stderr and exit with status 1.
+
 ## Examples
 
 Runnable scripts live in [`examples/`](examples/):
