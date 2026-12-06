@@ -366,6 +366,25 @@ def test_hijri_date_hash_and_equality():
     assert d1 != d3
 
 
+def test_key_dates_example_matches_readme_and_calendar(capsys):
+    import pathlib
+    import runpy
+
+    root = pathlib.Path(__file__).resolve().parent.parent
+    main = runpy.run_path(str(root / "examples" / "key_dates.py"))["main"]
+    main()
+    table = capsys.readouterr().out
+    assert table.strip() in (root / "README.md").read_text(encoding="utf-8")
+    rows = table.splitlines()[2:]
+    assert len(rows) == 6
+    for year, row in zip(range(1445, 1451), rows):
+        cells = [cell.strip() for cell in row.strip("|").split("|")]
+        assert cells[0] == str(year)
+        expected = [to_gregorian(year, month, day).isoformat()
+                    for month, day in [(9, 1), (10, 1), (12, 10)]]
+        assert cells[1:] == expected
+
+
 def test_example_age_in_hijri_cli():
     import pathlib
     import subprocess
