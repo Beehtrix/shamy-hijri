@@ -40,12 +40,14 @@ def month_length(year: int, month: int) -> int:
 
 
 def year_length(year: int) -> int:
+    """Return the days in an Umm al-Qura year, or raise ValueError outside the supported range."""
     if not (FIRST_YEAR <= year <= LAST_YEAR):
         raise ValueError(f"Hijri year out of supported range {FIRST_YEAR}-{LAST_YEAR}: {year}")
     return sum(month_length(year, m) for m in range(1, 13))
 
 
 def is_valid(year: int, month: int, day: int) -> bool:
+    """Check whether the integer fields form a supported Umm al-Qura date."""
     if not all(type(v) is int for v in (year, month, day)):
         return False
     try:
@@ -132,12 +134,14 @@ class HijriDate:
 
 
 def to_gregorian(year: int, month: int, day: int) -> _dt.date:
+    """Convert a Hijri date to datetime.date and raise ValueError for invalid or unsupported dates."""
     if not is_valid(year, month, day):
         raise ValueError(f"Invalid or unsupported Hijri date: {year}-{month}-{day}")
     return _dt.date.fromordinal(_STARTS[_month_index(year, month)] + day - 1)
 
 
 def to_hijri(d: _dt.date) -> HijriDate:
+    """Convert a date or the date part of a datetime and raise ValueError outside SUPPORTED_RANGE."""
     if isinstance(d, _dt.datetime):
         d = d.date()
     if not isinstance(d, _dt.date):
@@ -150,4 +154,5 @@ def to_hijri(d: _dt.date) -> HijriDate:
 
 
 def today() -> HijriDate:
+    """Return today's local calendar date as a HijriDate."""
     return to_hijri(_dt.date.today())
