@@ -119,6 +119,12 @@ class HijriDate:
         Raises ValueError outside the supported range, like to_hijri does."""
         return to_hijri(self.to_gregorian() + _dt.timedelta(days=n))
 
+    def __sub__(self, other: "HijriDate") -> _dt.timedelta:
+        """Return the difference between two Hijri dates as a datetime.timedelta."""
+        if not isinstance(other, HijriDate):
+            return NotImplemented
+        return self.to_gregorian() - other.to_gregorian()
+
     def format(self, lang: str = "en", arabic_digits: bool = False) -> str:
         """Format in English ('en') or Arabic ('ar'); raise ValueError otherwise."""
         if lang == "ar":

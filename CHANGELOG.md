@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Generate a reproducible Ramadan and Eid date table for 1445–1450 AH from the embedded calendar (#46).
 
 ### Added
+- `HijriDate.__sub__` so subtracting two `HijriDate` instances returns a `datetime.timedelta` (#14).
 - Tests for month/weekday name tuple lengths and English/Arabic names over a complete week (#24).
 - Regression coverage that assigning each `HijriDate` field raises `FrozenInstanceError` (#20).
 - Tests that both Gregorian range endpoints convert and their immediately adjacent outside dates raise `ValueError` (#66).
