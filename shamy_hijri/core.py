@@ -6,6 +6,7 @@ import datetime as _dt
 import re
 from dataclasses import dataclass
 from itertools import accumulate
+from typing import Union, overload
 
 from ._data import EPOCH_ISO, FIRST_YEAR, LAST_YEAR, LENGTHS
 
@@ -113,17 +114,49 @@ class HijriDate:
         """Format as 'YYYY-MM-DD'."""
         return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
 
+    def shift(self, days: int) -> "HijriDate":
+        """Return a new HijriDate shifted by days; negative days go backwards."""
+        if isinstance(days, bool) or not isinstance(days, int):
+            raise TypeError(f"shift() days must be an int, got {type(days).__name__}")
+        target = self.to_gregorian().toordinal() + days
+        if not (_STARTS[0] <= target <= _END):
+            raise ValueError(
+                f"Date shifted from {self} is outside supported range "
+                f"{SUPPORTED_RANGE[0]}..{SUPPORTED_RANGE[1]}"
+            )
+        return _from_ordinal(target)
+
     def add_days(self, n: int) -> "HijriDate":
         """A new HijriDate n days away; negative n goes backwards.
 
         Raises ValueError outside the supported range, like to_hijri does."""
         return to_hijri(self.to_gregorian() + _dt.timedelta(days=n))
 
-    def __sub__(self, other: "HijriDate") -> _dt.timedelta:
-        """Return the difference between two Hijri dates as a datetime.timedelta."""
-        if not isinstance(other, HijriDate):
+    def __add__(self, delta: _dt.timedelta) -> "HijriDate":
+        """Return a new HijriDate shifted forward by a datetime.timedelta."""
+        if not isinstance(delta, _dt.timedelta):
             return NotImplemented
-        return self.to_gregorian() - other.to_gregorian()
+        return self.shift(delta.days)
+
+    def __radd__(self, delta: _dt.timedelta) -> "HijriDate":
+        """Support datetime.timedelta + HijriDate."""
+        return self.__add__(delta)
+
+    @overload
+    def __sub__(self, other: "HijriDate") -> _dt.timedelta: ...
+
+    @overload
+    def __sub__(self, other: _dt.timedelta) -> "HijriDate": ...
+
+    def __sub__(
+        self, other: Union["HijriDate", _dt.timedelta]
+    ) -> Union[_dt.timedelta, "HijriDate"]:
+        """Return the difference between two Hijri dates, or shift backwards by a timedelta."""
+        if isinstance(other, HijriDate):
+            return self.to_gregorian() - other.to_gregorian()
+        if isinstance(other, _dt.timedelta):
+            return self.shift(-other.days)
+        return NotImplemented
 
     def format(self, lang: str = "en", arabic_digits: bool = False) -> str:
         """Format in English ('en') or Arabic ('ar'); raise ValueError otherwise."""
@@ -146,6 +179,11 @@ def to_gregorian(year: int, month: int, day: int) -> _dt.date:
     return _dt.date.fromordinal(_STARTS[_month_index(year, month)] + day - 1)
 
 
+def _from_ordinal(o: int) -> HijriDate:
+    i = bisect.bisect_right(_STARTS, o) - 1
+    return HijriDate(FIRST_YEAR + i // 12, i % 12 + 1, o - _STARTS[i] + 1)
+
+
 def to_hijri(d: _dt.date) -> HijriDate:
     """Convert a date or the date part of a datetime and raise ValueError outside SUPPORTED_RANGE."""
     if isinstance(d, _dt.datetime):
@@ -155,8 +193,7 @@ def to_hijri(d: _dt.date) -> HijriDate:
     o = d.toordinal()
     if not (_STARTS[0] <= o <= _END):
         raise ValueError(f"Date outside supported range {SUPPORTED_RANGE[0]}..{SUPPORTED_RANGE[1]}: {d}")
-    i = bisect.bisect_right(_STARTS, o) - 1
-    return HijriDate(FIRST_YEAR + i // 12, i % 12 + 1, o - _STARTS[i] + 1)
+    return _from_ordinal(o)
 
 
 def today() -> HijriDate:

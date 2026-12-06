@@ -440,3 +440,82 @@ def test_hijri_date_sub_rejects_non_hijri_date(other):
     with pytest.raises(TypeError):
         HijriDate(1445, 9, 1) - other  # type: ignore[operator]
 
+
+@pytest.mark.parametrize("days", [-400, -30, -1, 0, 1, 30, 400])
+def test_shift_and_timedelta_match_gregorian(days):
+    h = HijriDate(1445, 9, 1)
+    expected = to_hijri(h.to_gregorian() + dt.timedelta(days=days))
+    delta = dt.timedelta(days=days)
+    assert h.shift(days) == expected
+    assert h + delta == expected
+    assert delta + h == expected
+    assert h - (-delta) == expected
+
+
+def test_shift_year_loop_and_range_endpoints():
+    start = HijriDate(1445, 1, 1)
+    year_days = year_length(1445)
+    cur = start
+    for step in range(1, year_days + 1):
+        cur = cur.shift(1)
+        expected = to_hijri(start.to_gregorian() + dt.timedelta(days=step))
+        assert cur == expected == start.shift(step) == start + dt.timedelta(days=step)
+    assert cur == HijriDate(1446, 1, 1)
+    for step in range(year_days - 1, -1, -1):
+        cur = cur.shift(-1)
+        expected = to_hijri(start.to_gregorian() + dt.timedelta(days=step))
+        assert cur == expected == HijriDate(1446, 1, 1) - dt.timedelta(days=year_days - step)
+    assert cur == start
+
+    assert to_hijri(SUPPORTED_RANGE[0] + dt.timedelta(days=1)).shift(-1) == to_hijri(SUPPORTED_RANGE[0])
+    assert to_hijri(SUPPORTED_RANGE[1] - dt.timedelta(days=1)).shift(1) == to_hijri(SUPPORTED_RANGE[1])
+
+
+def test_sub_and_subday_timedelta():
+    h1, h2 = HijriDate(1445, 9, 1), HijriDate(1445, 10, 1)
+    diff = h2 - h1
+    assert isinstance(diff, dt.timedelta) and diff == dt.timedelta(days=30)
+    assert h2 - diff == h1 and h1 + diff == h2
+
+    g = h1.to_gregorian()
+    for delta in (dt.timedelta(hours=12), dt.timedelta(hours=-1), dt.timedelta(days=1, hours=18)):
+        assert h1 + delta == to_hijri(g + delta)
+        assert h1 - delta == to_hijri(g - delta)
+
+
+@pytest.mark.parametrize(
+    "start,days",
+    [
+        (to_hijri(SUPPORTED_RANGE[0]), -1),
+        (to_hijri(SUPPORTED_RANGE[1]), 1),
+        (HijriDate(1445, 9, 1), 10_000_000),
+        (HijriDate(1445, 9, 1), -10_000_000),
+    ],
+)
+def test_shift_and_timedelta_out_of_range(start, days):
+    for op in (
+        lambda: start.shift(days),
+        lambda: start + dt.timedelta(days=days),
+        lambda: start - dt.timedelta(days=-days),
+    ):
+        with pytest.raises(ValueError, match="outside supported range"):
+            op()
+
+
+def test_shift_huge_int_and_invalid_types():
+    h = HijriDate(1445, 9, 1)
+    for days in (10**5000, -(10**5000)):
+        with pytest.raises(ValueError, match="outside supported range"):
+            h.shift(days)
+    for bad in (True, False, 1.5, "1", None):
+        with pytest.raises(TypeError):
+            h.shift(bad)  # type: ignore[arg-type]
+    for bad_op in (1, "1", dt.date(2024, 3, 11), HijriDate(1445, 9, 2)):
+        with pytest.raises(TypeError):
+            h + bad_op  # type: ignore[operator]
+        with pytest.raises(TypeError):
+            bad_op + h  # type: ignore[operator]
+    assert h.__add__(1) is NotImplemented  # type: ignore[operator]
+    assert h.__radd__(1) is NotImplemented  # type: ignore[operator]
+    assert h.__sub__(1) is NotImplemented  # type: ignore[operator]
+

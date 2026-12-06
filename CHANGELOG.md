@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - README examples for sorting and comparing Hijri dates (#28).
 
 ### Added
+- `HijriDate.shift(days)` and `datetime.timedelta` addition/subtraction (`h + delta`, `h - delta`) with range validation (#2).
 - `HijriDate.__sub__` so subtracting two `HijriDate` instances returns a `datetime.timedelta` (#14).
 - Tests for month/weekday name tuple lengths and English/Arabic names over a complete week (#24).
 - Regression coverage that assigning each `HijriDate` field raises `FrozenInstanceError` (#20).
