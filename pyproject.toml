@@ -25,7 +25,7 @@ Source = "https://github.com/omarelshamy25x/shamy-hijri"
 PyPI = "https://pypi.org/project/shamy-hijri/"
 
 [dependency-groups]
-dev = ["pytest>=7", "hijri-converter>=2.3"]
+dev = ["pytest>=7", "hijri-converter>=2.3", "mypy>=1.14"]
 
 [tool.uv.build-backend]
 # The package lives at the repository root rather than under src/.
