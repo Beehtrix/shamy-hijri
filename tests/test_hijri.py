@@ -1,8 +1,17 @@
 import datetime as dt
+from dataclasses import FrozenInstanceError
 import warnings
 import pytest
 from shamy_hijri import (HijriDate, to_hijri, to_gregorian, month_length, year_length,
                          is_valid, today, SUPPORTED_RANGE)
+
+
+@pytest.mark.parametrize("field,value", [("year", 1446), ("month", 10), ("day", 2)])
+def test_hijri_date_fields_are_immutable(field, value):
+    date = HijriDate(1445, 9, 1)
+    with pytest.raises(FrozenInstanceError):
+        setattr(date, field, value)
+    assert (date.year, date.month, date.day) == (1445, 9, 1)
 
 # Reference dates (official Umm al-Qura / widely published)
 REFERENCE = [
