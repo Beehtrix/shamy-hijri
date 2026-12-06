@@ -518,4 +518,74 @@ def test_shift_huge_int_and_invalid_types():
     assert h.__add__(1) is NotImplemented  # type: ignore[operator]
     assert h.__radd__(1) is NotImplemented  # type: ignore[operator]
     assert h.__sub__(1) is NotImplemented  # type: ignore[operator]
+@pytest.mark.parametrize(
+    "argv,expected",
+    [
+        (["1445-09-01"], "2024-03-11\n"),
+        (["--gregorian", "2024-03-11"], "1445-09-01\n"),
+    ],
+)
+def test_cli_converts_dates(argv, expected, capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(argv) == 0
+    captured = capsys.readouterr()
+    assert captured.out == expected
+    assert captured.err == ""
+
+
+def test_cli_today_and_help(capsys):
+    from shamy_hijri.__main__ import main
+
+    before = dt.date.today()
+    code = main(["--today"])
+    after = dt.date.today()
+    assert code == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    valid = {
+        f"{to_hijri(d).isoformat()} ({to_hijri(d).format()}) / {d.isoformat()}\n"
+        for d in (before, after)
+    }
+    assert captured.out in valid
+
+    with pytest.raises(SystemExit) as exc:
+        main(["--help"])
+    assert exc.value.code == 0
+    captured = capsys.readouterr()
+    assert "usage:" in captured.out.lower()
+    assert captured.err == ""
+
+
+@pytest.mark.parametrize(
+    "argv,expected",
+    [
+        (["not-a-date"], ("invalid hijri iso date",)),
+        ([""], ("invalid hijri iso date",)),
+        (["-1445-09-01"], ("unrecognized arguments", "invalid hijri iso date")),
+        (["1445-09-31"], ("invalid or unsupported hijri date",)),
+        (["1600-01-01"], ("invalid or unsupported hijri date",)),
+        (["--gregorian", "20240311"], ("invalid gregorian iso date",)),
+        (["--gregorian", ""], ("invalid gregorian iso date",)),
+        (["--gregorian", "-2024-03-11"], ("expected one argument", "invalid gregorian iso date")),
+        (["--gregorian", "2023-02-29"], ("invalid gregorian date '2023-02-29'",)),
+        (["--gregorian", "1900-01-01"], ("outside supported range",)),
+        (["--gregorian", "bad", "--gregorian", "2024-03-11"], ("only be specified once",)),
+        (["--today", "--today"], ("only be specified once",)),
+        ([], ("exactly one",)),
+        (["", "--today"], ("exactly one",)),
+        (["--today", "--gregorian", "2024-03-11"], ("exactly one",)),
+        (["1445-09-01", "--gregorian", "2024-03-11"], ("exactly one",)),
+        (["--tod"], ("unrecognized arguments",)),
+        (["--unknown"], ("unrecognized arguments",)),
+    ],
+)
+def test_cli_invalid_or_out_of_range_returns_exit_code_1(argv, expected, capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(argv) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    err = captured.err.lower()
+    assert any(fragment in err for fragment in expected)
 

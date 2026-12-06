@@ -1,0 +1,65 @@
+"""Command-line interface for shamy-hijri."""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import re
+import sys
+from typing import NoReturn, Optional, Sequence
+
+from .core import HijriDate, to_hijri
+
+_ISO_DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message: str) -> NoReturn:
+        raise ValueError(message)
+
+
+def _parse_gregorian_iso(value: str) -> _dt.date:
+    if _ISO_DATE_RE.fullmatch(value) is None:
+        raise ValueError(f"Invalid Gregorian ISO date: {value!r} (expected YYYY-MM-DD)")
+    try:
+        return _dt.date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError(f"Invalid Gregorian date {value!r}: {exc}") from None
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    """Run the shamy-hijri CLI and return a process exit code."""
+    parser = _Parser(
+        prog="python -m shamy_hijri",
+        description="Convert Umm al-Qura Hijri and Gregorian dates.",
+        allow_abbrev=False,
+    )
+    parser.add_argument("date", nargs="?", metavar="YYYY-MM-DD", help="Hijri date to convert to Gregorian.")
+    parser.add_argument("--today", action="count", default=0, help="Print today's date in both calendars.")
+    parser.add_argument("--gregorian", action="append", metavar="YYYY-MM-DD", help="Gregorian date to convert to Hijri.")
+
+    try:
+        args = parser.parse_args(argv)
+        gregorian = args.gregorian or []
+        if args.today > 1:
+            raise ValueError("--today may only be specified once")
+        if len(gregorian) > 1:
+            raise ValueError("--gregorian may only be specified once")
+        if (args.date is not None) + bool(args.today) + bool(gregorian) != 1:
+            raise ValueError("specify exactly one of YYYY-MM-DD, --today, or --gregorian YYYY-MM-DD")
+
+        if args.today:
+            greg = _dt.date.today()
+            hijri = to_hijri(greg)
+            print(f"{hijri.isoformat()} ({hijri.format()}) / {greg.isoformat()}")
+        elif gregorian:
+            print(to_hijri(_parse_gregorian_iso(gregorian[0])).isoformat())
+        else:
+            print(HijriDate.from_iso(args.date).to_gregorian().isoformat())
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
