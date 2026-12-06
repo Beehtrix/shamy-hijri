@@ -15,6 +15,17 @@ REFERENCE = [
     ((1356, 1, 1), dt.date(1937, 3, 14)),
 ]
 
+
+@pytest.mark.parametrize("endpoint,offset", [
+    (SUPPORTED_RANGE[0], -1),
+    (SUPPORTED_RANGE[1], 1),
+])
+def test_to_hijri_supported_range_immediate_neighbors(endpoint, offset):
+    assert to_hijri(endpoint).to_gregorian() == endpoint
+    outside = endpoint + dt.timedelta(days=offset)
+    with pytest.raises(ValueError, match="outside supported range"):
+        to_hijri(outside)
+
 @pytest.mark.parametrize("h,g", REFERENCE)
 def test_reference_roundtrip(h, g):
     assert to_gregorian(*h) == g
