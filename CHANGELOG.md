@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Documentation
+- Generate a reproducible Ramadan and Eid date table for 1445–1450 AH from the embedded calendar (#46).
+
 ### Added
 - Regression coverage that assigning each `HijriDate` field raises `FrozenInstanceError` (#20).
 - Tests that both Gregorian range endpoints convert and their immediately adjacent outside dates raise `ValueError` (#66).

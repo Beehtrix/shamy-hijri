@@ -76,6 +76,21 @@ Runnable scripts live in [`examples/`](examples/):
 
 Run any of them with `python examples/quickstart.py` from the repo root.
 
+## Ramadan and Eid dates
+
+These Gregorian dates use the Umm al-Qura calendar embedded in this library.
+Local moon sighting can differ by a day. Regenerate the table with
+`python examples/key_dates.py`; the script output is the source of truth.
+
+| Hijri year (AH) | 1 Ramadan | 1 Shawwal (Eid al-Fitr) | 10 Dhu al-Hijjah (Eid al-Adha) |
+| --- | --- | --- | --- |
+| 1445 | 2024-03-11 | 2024-04-10 | 2024-06-16 |
+| 1446 | 2025-03-01 | 2025-03-30 | 2025-06-06 |
+| 1447 | 2026-02-18 | 2026-03-20 | 2026-05-27 |
+| 1448 | 2027-02-08 | 2027-03-09 | 2027-05-16 |
+| 1449 | 2028-01-28 | 2028-02-26 | 2028-05-05 |
+| 1450 | 2029-01-16 | 2029-02-14 | 2029-04-24 |
+
 ## API
 
 | Function / attribute | Returns | Notes |
