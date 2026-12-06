@@ -415,3 +415,28 @@ def test_to_hijri_datetime_uses_date_part():
     assert to_hijri(moment) == to_hijri(dt.date(2024, 3, 11))
     assert to_hijri(moment) == HijriDate(1445, 9, 1)
 
+
+def test_hijri_date_sub_same_date_is_zero():
+    d = HijriDate(1445, 9, 1)
+    diff = d - d
+    assert isinstance(diff, dt.timedelta)
+    assert diff.days == 0
+
+
+def test_hijri_date_sub_across_month_and_year_end():
+    month_end = HijriDate(1445, 9, month_length(1445, 9))
+    next_month = HijriDate(1445, 10, 1)
+    assert (next_month - month_end).days == 1
+    assert (month_end - next_month).days == -1
+
+    year_end = HijriDate(1445, 12, month_length(1445, 12))
+    next_year = HijriDate(1446, 1, 1)
+    assert (next_year - year_end).days == 1
+    assert (year_end - next_year).days == -1
+
+
+@pytest.mark.parametrize("other", [dt.date(2024, 3, 11), 1, "1445-09-01"])
+def test_hijri_date_sub_rejects_non_hijri_date(other):
+    with pytest.raises(TypeError):
+        HijriDate(1445, 9, 1) - other  # type: ignore[operator]
+
