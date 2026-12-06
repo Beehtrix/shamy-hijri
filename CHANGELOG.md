@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Regression coverage that assigning each `HijriDate` field raises `FrozenInstanceError` (#20).
 - Tests that both Gregorian range endpoints convert and their immediately adjacent outside dates raise `ValueError` (#66).
 - Regression test verifying equal `HijriDate` instances hash identically and work as dict keys and set members (#21).
 - A [monthly calendar example](examples/month_calendar.py) that prints a Monday-first grid for a Hijri month.
