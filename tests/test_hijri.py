@@ -6,6 +6,23 @@ from shamy_hijri import (HijriDate, to_hijri, to_gregorian, month_length, year_l
                          is_valid, today, SUPPORTED_RANGE)
 
 
+def test_weekday_names_and_month_names_lengths():
+    from shamy_hijri import MONTHS_AR, MONTHS_EN, WEEKDAYS_AR, WEEKDAYS_EN
+
+    assert len(MONTHS_AR) == len(MONTHS_EN) == 12
+    assert len(WEEKDAYS_AR) == len(WEEKDAYS_EN) == 7
+
+
+def test_weekday_names_follow_seven_consecutive_dates():
+    from shamy_hijri import WEEKDAYS_AR, WEEKDAYS_EN
+
+    monday = dt.date(2024, 3, 11)
+    for i in range(7):
+        date = to_hijri(monday + dt.timedelta(days=i))
+        assert date.weekday_name_en == WEEKDAYS_EN[i]
+        assert date.weekday_name_ar == WEEKDAYS_AR[i]
+
+
 @pytest.mark.parametrize("field,value", [("year", 1446), ("month", 10), ("day", 2)])
 def test_hijri_date_fields_are_immutable(field, value):
     date = HijriDate(1445, 9, 1)
