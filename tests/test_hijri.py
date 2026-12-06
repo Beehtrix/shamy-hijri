@@ -65,6 +65,34 @@ def test_month_lengths():
         assert all(month_length(y, m) in (29, 30) for m in range(1, 13)), y
         assert year_length(y) in (353, 354, 355)
 
+
+@pytest.mark.parametrize("year,month,day,next_year", [
+    (1445, 8, 29, 1445), (1445, 9, 1, 1445), (1445, 9, 2, 1446),
+    (1445, 10, 1, 1446), (1500, 9, 1, 1500),
+])
+def test_ramadan_countdown_example(year, month, day, next_year, capsys):
+    import pathlib
+    import runpy
+
+    script = pathlib.Path(__file__).resolve().parent.parent / "examples" / "ramadan_countdown.py"
+    main = runpy.run_path(str(script))["main"]
+    on = to_gregorian(year, month, day)
+    first = to_gregorian(next_year, 9, 1)
+    assert main(on) == 0
+    assert capsys.readouterr().out == (
+        f"Ramadan {next_year}: {first.isoformat()} ({(first - on).days} days left)\n"
+    )
+
+
+def test_ramadan_countdown_example_range_end(capsys):
+    import pathlib
+    import runpy
+
+    script = pathlib.Path(__file__).resolve().parent.parent / "examples" / "ramadan_countdown.py"
+    main = runpy.run_path(str(script))["main"]
+    assert main(SUPPORTED_RANGE[1]) == 1
+    assert "outside the supported range" in capsys.readouterr().out
+
 def test_validation():
     assert is_valid(1445, 9, 29)
     assert not is_valid(1445, 13, 1)

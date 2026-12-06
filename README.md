@@ -71,6 +71,7 @@ datetime.date(2024, 7, 7)
 Runnable scripts live in [`examples/`](examples/):
 
 - `quickstart.py` — convert a date both ways and print the Arabic and English names.
+- `ramadan_countdown.py` — print the next 1 Ramadan and the days left (zero on 1 Ramadan itself).
 - `month_calendar.py` — print one Hijri month as a Monday-first weekly grid.
 - `age_in_hijri.py` — a Gregorian birth date and the Hijri age today.
 
