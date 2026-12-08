@@ -277,6 +277,15 @@ def test_add_days_backward_outside_supported_range_raises():
     with pytest.raises(ValueError):
         HijriDate(1343, 1, 1).add_days(-1)
 
+def test_add_days_rejects_bool_and_non_int():
+    d = HijriDate(1445, 9, 15)
+    for bad in (True, False, 1.5):
+        with pytest.raises(TypeError, match=r"add_days\(\) n must be an int"):
+            d.add_days(bad)  # type: ignore[arg-type]
+    assert d.add_days(0) == HijriDate(1445, 9, 15)
+    assert d.add_days(1) == HijriDate(1445, 9, 16)
+    assert d.add_days(-1) == HijriDate(1445, 9, 14)
+
 
 def test_weekday():
     assert HijriDate(1445, 9, 1).weekday() == 0
