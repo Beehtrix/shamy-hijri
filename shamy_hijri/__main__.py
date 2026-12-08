@@ -7,6 +7,7 @@ import re
 import sys
 from typing import NoReturn, Optional, Sequence
 
+from . import __version__
 from .core import HijriDate, to_hijri
 
 _ISO_DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
@@ -34,6 +35,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         allow_abbrev=False,
     )
     parser.add_argument("date", nargs="?", metavar="YYYY-MM-DD", help="Hijri date to convert to Gregorian.")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--today", action="count", default=0, help="Print today's date in both calendars.")
     parser.add_argument("--gregorian", action="append", metavar="YYYY-MM-DD", help="Gregorian date to convert to Hijri.")
 

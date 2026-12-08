@@ -566,6 +566,19 @@ def test_cli_today_and_help(capsys):
     assert captured.err == ""
 
 
+def test_cli_version(capsys):
+    from shamy_hijri import __version__
+    from shamy_hijri.__main__ import main
+
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+
+    assert exc.value.code == 0
+    captured = capsys.readouterr()
+    assert captured.out == f"python -m shamy_hijri {__version__}\n"
+    assert captured.err == ""
+
+
 @pytest.mark.parametrize(
     "argv,expected",
     [
