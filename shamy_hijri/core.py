@@ -37,6 +37,8 @@ def _month_index(year: int, month: int) -> int:
 
 def month_length(year: int, month: int) -> int:
     """Number of days in an Umm al-Qura month."""
+    if not (type(year) is int and type(month) is int):
+        raise TypeError("year and month must be int")
     return _LEN[_month_index(year, month)]
 
 

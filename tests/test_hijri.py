@@ -382,6 +382,21 @@ def test_out_of_range_lengths(fn, args):
         fn(*args)
 
 
+@pytest.mark.parametrize(
+    "year,month",
+    [
+        (1447, True),
+        (1447, False),
+        (1447, "9"),
+        (True, 1),
+        ("1447", 1),
+    ],
+)
+def test_month_length_rejects_bool_and_non_int(year, month):
+    with pytest.raises(TypeError):
+        month_length(year, month)
+
+
 def test_supported_range():
     assert SUPPORTED_RANGE == (dt.date(1924, 8, 1), dt.date(2077, 11, 16))
     assert to_hijri(SUPPORTED_RANGE[0]) == HijriDate(1343, 1, 1)
