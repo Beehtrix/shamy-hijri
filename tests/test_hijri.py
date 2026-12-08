@@ -132,6 +132,7 @@ def test_month_calendar_example(capsys):
     out = capsys.readouterr().out
     assert "Mon Tue Wed Thu Fri Sat Sun" in out
 
+
 def test_validation():
     assert is_valid(1445, 9, 29)
     assert not is_valid(1445, 13, 1)
