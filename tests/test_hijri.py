@@ -397,6 +397,12 @@ def test_month_length_rejects_bool_and_non_int(year, month):
         month_length(year, month)
 
 
+@pytest.mark.parametrize("year", ["1445", 1445.0, True])
+def test_year_length_rejects_bool_and_non_int(year):
+    with pytest.raises(TypeError, match="year must be int"):
+        year_length(year)
+
+
 def test_supported_range():
     assert SUPPORTED_RANGE == (dt.date(1924, 8, 1), dt.date(2077, 11, 16))
     assert to_hijri(SUPPORTED_RANGE[0]) == HijriDate(1343, 1, 1)
