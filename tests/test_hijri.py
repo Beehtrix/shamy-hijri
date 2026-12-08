@@ -110,6 +110,28 @@ def test_ramadan_countdown_example_range_end(capsys):
     assert main(SUPPORTED_RANGE[1]) == 1
     assert "outside the supported range" in capsys.readouterr().out
 
+
+def test_quickstart_example(capsys):
+    import pathlib
+    import runpy
+
+    script = pathlib.Path(__file__).resolve().parent.parent / "examples" / "quickstart.py"
+    runpy.run_path(str(script))
+    out = capsys.readouterr().out
+    assert "back to Gregorian: 2024-03-11" in out
+    assert "round-tripped 55991 days from 1924-08-01 to 2077-11-16" in out
+
+
+def test_month_calendar_example(capsys):
+    import pathlib
+    import runpy
+
+    script = pathlib.Path(__file__).resolve().parent.parent / "examples" / "month_calendar.py"
+    print_month = runpy.run_path(str(script))["print_month"]
+    print_month(1445, 9)
+    out = capsys.readouterr().out
+    assert "Mon Tue Wed Thu Fri Sat Sun" in out
+
 def test_validation():
     assert is_valid(1445, 9, 29)
     assert not is_valid(1445, 13, 1)
