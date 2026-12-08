@@ -32,6 +32,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The project is now managed with [uv](https://docs.astral.sh/uv/): test dependencies live in the `dev` group of `[dependency-groups]`, `uv.lock` pins them, and CI runs `uv sync --locked` plus `uv run pytest`. The build backend moved from setuptools to `uv_build`; the published sdist and wheel carry the same files as before, with the licence declared as the SPDX expression `MIT`. The package itself still has no runtime dependencies, and `pip install shamy-hijri` is unchanged.
 
 ### Fixed
+- `HijriDate.add_days()` raises `TypeError` when `n` is a `bool` or not an `int`, matching `HijriDate.shift()` (#80).
 - `HijriDate.format()` raises `ValueError` for languages other than `en` and `ar`.
 
 ## [0.1.3] - 2026-12-01
