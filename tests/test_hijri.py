@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 from dataclasses import FrozenInstanceError
 import warnings
 import pytest
@@ -630,6 +631,100 @@ def test_cli_today_and_help(capsys):
     captured = capsys.readouterr()
     assert "usage:" in captured.out.lower()
     assert captured.err == ""
+
+
+def test_cli_json_hijri_to_gregorian(capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(["1445-09-01", "--json"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert captured.out == '{"hijri": "1445-09-01", "gregorian": "2024-03-11"}\n'
+    obj = json.loads(captured.out)
+    assert list(obj) == ["hijri", "gregorian"]
+    assert obj == {"hijri": "1445-09-01", "gregorian": "2024-03-11"}
+
+
+def test_cli_json_gregorian_to_hijri(capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(["--gregorian", "2024-03-11", "--json"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    obj = json.loads(captured.out)
+    assert list(obj) == ["hijri", "gregorian"]
+    assert obj == {"hijri": "1445-09-01", "gregorian": "2024-03-11"}
+
+
+def test_cli_json_multiple_hijri_dates(capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(["1445-09-01", "1445-10-01", "--json"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    lines = captured.out.splitlines()
+    assert [json.loads(line) for line in lines] == [
+        {"hijri": "1445-09-01", "gregorian": "2024-03-11"},
+        {"hijri": "1445-10-01", "gregorian": "2024-04-10"},
+    ]
+
+
+def test_cli_json_multiple_gregorian_dates(capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(["--gregorian", "2024-03-11", "--gregorian", "2024-04-10", "--json"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    lines = captured.out.splitlines()
+    assert [json.loads(line) for line in lines] == [
+        {"hijri": "1445-09-01", "gregorian": "2024-03-11"},
+        {"hijri": "1445-10-01", "gregorian": "2024-04-10"},
+    ]
+
+
+def test_cli_json_today(capsys):
+    from shamy_hijri.__main__ import main
+
+    before = dt.date.today()
+    assert main(["--today", "--json"]) == 0
+    after = dt.date.today()
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    obj = json.loads(captured.out)
+    assert list(obj) == ["hijri", "gregorian", "formatted"]
+    valid = [
+        {
+            "hijri": to_hijri(d).isoformat(),
+            "gregorian": d.isoformat(),
+            "formatted": to_hijri(d).format(),
+        }
+        for d in (before, after)
+    ]
+    assert obj in valid
+
+
+def test_cli_non_json_output_unchanged(capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(["1445-09-01"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out == "2024-03-11\n"
+    assert captured.err == ""
+
+    assert main(["--gregorian", "2024-03-11"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out == "1445-09-01\n"
+    assert captured.err == ""
+
+
+def test_cli_json_error_is_plain_text_on_stderr(capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(["not-a-date", "--json"]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.startswith("error:")
+    assert "invalid hijri iso date" in captured.err.lower()
 
 
 def test_cli_version(capsys):
