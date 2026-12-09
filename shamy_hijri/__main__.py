@@ -34,7 +34,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         description="Convert Umm al-Qura Hijri and Gregorian dates.",
         allow_abbrev=False,
     )
-    parser.add_argument("date", nargs="?", metavar="YYYY-MM-DD", help="Hijri date to convert to Gregorian.")
+    parser.add_argument("date", nargs="*", metavar="YYYY-MM-DD", help="Hijri dates to convert to Gregorian.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--today", action="count", default=0, help="Print today's date in both calendars.")
     parser.add_argument("--gregorian", action="append", metavar="YYYY-MM-DD", help="Gregorian date to convert to Hijri.")
@@ -44,9 +44,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         gregorian = args.gregorian or []
         if args.today > 1:
             raise ValueError("--today may only be specified once")
-        if len(gregorian) > 1:
-            raise ValueError("--gregorian may only be specified once")
-        if (args.date is not None) + bool(args.today) + bool(gregorian) != 1:
+        if bool(args.date) + bool(args.today) + bool(gregorian) != 1:
             raise ValueError("specify exactly one of YYYY-MM-DD, --today, or --gregorian YYYY-MM-DD")
 
         if args.today:
@@ -54,9 +52,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             hijri = to_hijri(greg)
             print(f"{hijri.isoformat()} ({hijri.format()}) / {greg.isoformat()}")
         elif gregorian:
-            print(to_hijri(_parse_gregorian_iso(gregorian[0])).isoformat())
+            for value in gregorian:
+                print(to_hijri(_parse_gregorian_iso(value)).isoformat())
         else:
-            print(HijriDate.from_iso(args.date).to_gregorian().isoformat())
+            for value in args.date:
+                print(HijriDate.from_iso(value).to_gregorian().isoformat())
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
