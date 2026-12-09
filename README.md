@@ -131,18 +131,18 @@ Local moon sighting can differ by a day. Regenerate the table with
 | `to_gregorian(year, month, day)` | `datetime.date` | Raises `ValueError` for invalid or unsupported dates. |
 | `HijriDate(year, month, day)` | `HijriDate` | Validates on construction; frozen dataclass, so it compares and sorts. |
 | `HijriDate.from_gregorian(date)` | `HijriDate` | Same as `to_hijri`. |
-| `HijriDate.shift(days)` | `HijriDate` | A new date shifted by `days`; negative values go backwards. Raises `ValueError` outside the supported range. |
+| `HijriDate.shift(days)` | `HijriDate` | A new date shifted by `days`; negative values go backwards. Raises `TypeError` if `days` is not an `int` (including `bool`), and `ValueError` outside the supported range. |
 | `HijriDate.add_days(n)` | `HijriDate` | A new date `n` days away; negative `n` goes backwards. Raises `ValueError` outside the supported range. |
 | `h + delta` / `h - delta` | `HijriDate` | Shift by a `datetime.timedelta` via `shift()`. Raises `ValueError` outside the supported range. |
 | `a - b` (`HijriDate.__sub__`) | `datetime.timedelta` | Difference between two `HijriDate` instances; `(a - b).days` is negative when `a < b`. |
 | `HijriDate.to_gregorian()` | `datetime.date` | |
-| `HijriDate.format(lang="en", arabic_digits=False)` | `str` | `"1 Ramadan 1445 AH"` or `"١ رمضان ١٤٤٥ هـ"`. |
+| `HijriDate.format(lang="en", arabic_digits=False)` | `str` | `"1 Ramadan 1445 AH"` or `"١ رمضان ١٤٤٥ هـ"`. Raises `ValueError` for unsupported `lang`, and `TypeError` if `arabic_digits` is not a `bool`. |
 | `HijriDate.isoformat()` / `str(h)` | `str` | `"1445-09-01"`. |
 | `HijriDate.month_name_ar` / `month_name_en` | `str` | |
 | `HijriDate.weekday_name_ar` / `weekday_name_en` | `str` | |
 | `HijriDate.weekday()` | `int` | Monday is 0 and Sunday is 6, like `datetime.date.weekday()`. |
 | `HijriDate.from_iso(value)` | `HijriDate` | Parses `"1445-09-01"` (the `isoformat()` shape); raises `ValueError` otherwise. |
-| `month_length(year, month)` | `int` | 29 or 30 (28 or 31 only in pre-1356 AH historical data). |
+| `month_length(year, month)` | `int` | 29 or 30 (28 or 31 only in pre-1356 AH historical data). Raises `TypeError` if `year` or `month` is not an `int` (including `bool`), and `ValueError` outside the supported range. |
 | `year_length(year)` | `int` | 353-355 days. |
 | `is_valid(year, month, day)` | `bool` | Never raises. Non-`int` arguments (including `bool`) return `False`. |
 | `today()` | `HijriDate` | Today in the local timezone. |
