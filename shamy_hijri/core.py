@@ -136,7 +136,7 @@ class HijriDate:
         Raises ValueError outside the supported range, like to_hijri does."""
         if isinstance(n, bool) or not isinstance(n, int):
             raise TypeError(f"add_days() n must be an int, got {type(n).__name__}")
-        return to_hijri(self.to_gregorian() + _dt.timedelta(days=n))
+        return self.shift(n)
 
     def __add__(self, delta: _dt.timedelta) -> "HijriDate":
         """Return a new HijriDate shifted forward by a datetime.timedelta."""

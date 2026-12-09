@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- Raise `ValueError` for any out-of-range offset passed to `HijriDate.add_days()` (#94).
+
 ### Documentation
 - Generate a reproducible Ramadan and Eid date table for 1445–1450 AH from the embedded calendar (#46).
 - README examples for sorting and comparing Hijri dates (#28).

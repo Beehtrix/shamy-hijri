@@ -296,6 +296,12 @@ def test_add_days_forward_outside_supported_range_raises():
     with pytest.raises(ValueError):
         HijriDate(1500, 12, 1).add_days(60)
 
+@pytest.mark.parametrize("n", [10**9, -(10**9), 2**31, 10**30])
+def test_add_days_huge_n_raises_value_error(n):
+    with pytest.raises(ValueError, match=r"outside supported range 1924-08-01\.\.2077-11-16"):
+        HijriDate(1445, 9, 1).add_days(n)
+
+
 def test_add_days_backward_outside_supported_range_raises():
     with pytest.raises(ValueError):
         HijriDate(1343, 1, 1).add_days(-1)
