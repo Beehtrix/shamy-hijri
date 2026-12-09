@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import json
 import re
 import sys
 from typing import NoReturn, Optional, Sequence
@@ -38,6 +39,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--today", action="count", default=0, help="Print today's date in both calendars.")
     parser.add_argument("--gregorian", action="append", metavar="YYYY-MM-DD", help="Gregorian date to convert to Hijri.")
+    parser.add_argument("--json", action="store_true", help="Print the conversion as a JSON object.")
 
     try:
         args = parser.parse_args(argv)
@@ -52,11 +54,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.today:
             greg = _dt.date.today()
             hijri = to_hijri(greg)
-            print(f"{hijri.isoformat()} ({hijri.format()}) / {greg.isoformat()}")
+            if args.json:
+                print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat(), "formatted": hijri.format()}))
+            else:
+                print(f"{hijri.isoformat()} ({hijri.format()}) / {greg.isoformat()}")
         elif gregorian:
-            print(to_hijri(_parse_gregorian_iso(gregorian[0])).isoformat())
+            greg = _parse_gregorian_iso(gregorian[0])
+            hijri = to_hijri(greg)
+            if args.json:
+                print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
+            else:
+                print(hijri.isoformat())
         else:
-            print(HijriDate.from_iso(args.date).to_gregorian().isoformat())
+            hijri = HijriDate.from_iso(args.date)
+            greg = hijri.to_gregorian()
+            if args.json:
+                print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
+            else:
+                print(greg.isoformat())
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
