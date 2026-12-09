@@ -297,6 +297,12 @@ def test_add_days_forward_outside_supported_range_raises():
     with pytest.raises(ValueError):
         HijriDate(1500, 12, 1).add_days(60)
 
+@pytest.mark.parametrize("n", [10**9, -(10**9), 2**31, 10**30])
+def test_add_days_huge_n_raises_value_error(n):
+    with pytest.raises(ValueError, match=r"outside supported range 1924-08-01\.\.2077-11-16"):
+        HijriDate(1445, 9, 1).add_days(n)
+
+
 def test_add_days_backward_outside_supported_range_raises():
     with pytest.raises(ValueError):
         HijriDate(1343, 1, 1).add_days(-1)
@@ -588,6 +594,22 @@ def test_cli_converts_dates(argv, expected, capsys):
     assert captured.err == ""
 
 
+@pytest.mark.parametrize(
+    "argv,expected",
+    [
+        (["1445-09-01", "1445-09-02"], "2024-03-11\n2024-03-12\n"),
+        (["--gregorian", "2024-03-11", "--gregorian", "2024-03-12"], "1445-09-01\n1445-09-02\n"),
+    ],
+)
+def test_cli_converts_multiple_dates_in_order(argv, expected, capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(argv) == 0
+    captured = capsys.readouterr()
+    assert captured.out == expected
+    assert captured.err == ""
+
+
 def test_cli_today_and_help(capsys):
     from shamy_hijri.__main__ import main
 
@@ -632,6 +654,32 @@ def test_cli_json_gregorian_to_hijri(capsys):
     obj = json.loads(captured.out)
     assert list(obj) == ["hijri", "gregorian"]
     assert obj == {"hijri": "1445-09-01", "gregorian": "2024-03-11"}
+
+
+def test_cli_json_multiple_hijri_dates(capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(["1445-09-01", "1445-10-01", "--json"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    lines = captured.out.splitlines()
+    assert [json.loads(line) for line in lines] == [
+        {"hijri": "1445-09-01", "gregorian": "2024-03-11"},
+        {"hijri": "1445-10-01", "gregorian": "2024-04-10"},
+    ]
+
+
+def test_cli_json_multiple_gregorian_dates(capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(["--gregorian", "2024-03-11", "--gregorian", "2024-04-10", "--json"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    lines = captured.out.splitlines()
+    assert [json.loads(line) for line in lines] == [
+        {"hijri": "1445-09-01", "gregorian": "2024-03-11"},
+        {"hijri": "1445-10-01", "gregorian": "2024-04-10"},
+    ]
 
 
 def test_cli_json_today(capsys):
@@ -705,7 +753,7 @@ def test_cli_version(capsys):
         (["--gregorian", "-2024-03-11"], ("expected one argument", "invalid gregorian iso date")),
         (["--gregorian", "2023-02-29"], ("invalid gregorian date '2023-02-29'",)),
         (["--gregorian", "1900-01-01"], ("outside supported range",)),
-        (["--gregorian", "bad", "--gregorian", "2024-03-11"], ("only be specified once",)),
+        (["--gregorian", "bad", "--gregorian", "2024-03-11"], ("invalid gregorian iso date",)),
         (["--today", "--today"], ("only be specified once",)),
         ([], ("exactly one",)),
         (["", "--today"], ("exactly one",)),

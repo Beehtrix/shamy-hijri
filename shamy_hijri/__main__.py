@@ -35,20 +35,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         description="Convert Umm al-Qura Hijri and Gregorian dates.",
         allow_abbrev=False,
     )
-    parser.add_argument("date", nargs="?", metavar="YYYY-MM-DD", help="Hijri date to convert to Gregorian.")
+    parser.add_argument("date", nargs="*", metavar="YYYY-MM-DD", help="Hijri dates to convert to Gregorian.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--today", action="count", default=0, help="Print today's date in both calendars.")
     parser.add_argument("--gregorian", action="append", metavar="YYYY-MM-DD", help="Gregorian date to convert to Hijri.")
-    parser.add_argument("--json", action="store_true", help="Print the conversion as a JSON object.")
+    parser.add_argument("--json", action="store_true", help="Print each conversion as a JSON object, one per line.")
 
     try:
         args = parser.parse_args(argv)
         gregorian = args.gregorian or []
         if args.today > 1:
             raise ValueError("--today may only be specified once")
-        if len(gregorian) > 1:
-            raise ValueError("--gregorian may only be specified once")
-        if (args.date is not None) + bool(args.today) + bool(gregorian) != 1:
+        if bool(args.date) + bool(args.today) + bool(gregorian) != 1:
             raise ValueError("specify exactly one of YYYY-MM-DD, --today, or --gregorian YYYY-MM-DD")
 
         if args.today:
@@ -59,19 +57,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             else:
                 print(f"{hijri.isoformat()} ({hijri.format()}) / {greg.isoformat()}")
         elif gregorian:
-            greg = _parse_gregorian_iso(gregorian[0])
-            hijri = to_hijri(greg)
-            if args.json:
-                print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
-            else:
-                print(hijri.isoformat())
+            for value in gregorian:
+                greg = _parse_gregorian_iso(value)
+                hijri = to_hijri(greg)
+                if args.json:
+                    print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
+                else:
+                    print(hijri.isoformat())
         else:
-            hijri = HijriDate.from_iso(args.date)
-            greg = hijri.to_gregorian()
-            if args.json:
-                print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
-            else:
-                print(greg.isoformat())
+            for value in args.date:
+                hijri = HijriDate.from_iso(value)
+                greg = hijri.to_gregorian()
+                if args.json:
+                    print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
+                else:
+                    print(greg.isoformat())
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
