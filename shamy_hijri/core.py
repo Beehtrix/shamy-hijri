@@ -36,7 +36,11 @@ def _month_index(year: int, month: int) -> int:
 
 
 def month_length(year: int, month: int) -> int:
-    """Number of days in an Umm al-Qura month."""
+    """Return the number of days in an Umm al-Qura month for ``year`` and ``month``.
+
+    Raises TypeError if ``year`` or ``month`` is not an ``int`` (including ``bool``),
+    and ValueError if the year or month is outside the supported range.
+    """
     if not (type(year) is int and type(month) is int):
         raise TypeError("year and month must be int")
     return _LEN[_month_index(year, month)]
@@ -119,7 +123,11 @@ class HijriDate:
         return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
 
     def shift(self, days: int) -> "HijriDate":
-        """Return a new HijriDate shifted by days; negative days go backwards."""
+        """Return a new HijriDate shifted by ``days``; negative days go backwards.
+
+        Raises TypeError if ``days`` is not an ``int`` (including ``bool``), and
+        ValueError if the shifted date falls outside the supported range.
+        """
         if isinstance(days, bool) or not isinstance(days, int):
             raise TypeError(f"shift() days must be an int, got {type(days).__name__}")
         target = self.to_gregorian().toordinal() + days
@@ -165,7 +173,11 @@ class HijriDate:
         return NotImplemented
 
     def format(self, lang: str = "en", arabic_digits: bool = False) -> str:
-        """Format in English ('en') or Arabic ('ar'); raise ValueError otherwise."""
+        """Format in English ('en') or Arabic ('ar'), optionally with Arabic-Indic digits.
+
+        Raises ValueError if ``lang`` is not ``'en'`` or ``'ar'``, and TypeError if
+        ``arabic_digits`` is not a ``bool``.
+        """
         if lang == "ar":
             s = f"{self.day} {self.month_name_ar} {self.year} هـ"
         elif lang == "en":

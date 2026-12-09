@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `HijriDate.format()` raises `TypeError` when `arabic_digits` is not a bool, instead of treating any non-empty value as true (#96).
 
 ### Documentation
+- Document `TypeError` and `ValueError` in docstrings and the README API table for `month_length()`, `HijriDate.shift()`, and `HijriDate.format()` (#99).
 - Generate a reproducible Ramadan and Eid date table for 1445–1450 AH from the embedded calendar (#46).
 - README examples for sorting and comparing Hijri dates (#28).
 
