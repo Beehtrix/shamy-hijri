@@ -193,6 +193,16 @@ def test_format_lang_rejects_unsupported_values(lang):
     assert "'ar'" in message
 
 
+@pytest.mark.parametrize("arabic_digits", ["no", "False", 1, None])
+def test_format_rejects_non_bool_arabic_digits(arabic_digits):
+    with pytest.raises(TypeError) as error:
+        HijriDate(1445, 9, 1).format("ar", arabic_digits=arabic_digits)
+
+    message = str(error.value)
+    assert "arabic_digits must be a bool" in message
+    assert type(arabic_digits).__name__ in message
+
+
 @pytest.mark.parametrize(
     "lang, arabic_digits, expected",
     [
