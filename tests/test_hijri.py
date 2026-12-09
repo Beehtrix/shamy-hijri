@@ -587,6 +587,22 @@ def test_cli_converts_dates(argv, expected, capsys):
     assert captured.err == ""
 
 
+@pytest.mark.parametrize(
+    "argv,expected",
+    [
+        (["1445-09-01", "1445-09-02"], "2024-03-11\n2024-03-12\n"),
+        (["--gregorian", "2024-03-11", "--gregorian", "2024-03-12"], "1445-09-01\n1445-09-02\n"),
+    ],
+)
+def test_cli_converts_multiple_dates_in_order(argv, expected, capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(argv) == 0
+    captured = capsys.readouterr()
+    assert captured.out == expected
+    assert captured.err == ""
+
+
 def test_cli_today_and_help(capsys):
     from shamy_hijri.__main__ import main
 
@@ -636,7 +652,7 @@ def test_cli_version(capsys):
         (["--gregorian", "-2024-03-11"], ("expected one argument", "invalid gregorian iso date")),
         (["--gregorian", "2023-02-29"], ("invalid gregorian date '2023-02-29'",)),
         (["--gregorian", "1900-01-01"], ("outside supported range",)),
-        (["--gregorian", "bad", "--gregorian", "2024-03-11"], ("only be specified once",)),
+        (["--gregorian", "bad", "--gregorian", "2024-03-11"], ("invalid gregorian iso date",)),
         (["--today", "--today"], ("only be specified once",)),
         ([], ("exactly one",)),
         (["", "--today"], ("exactly one",)),
