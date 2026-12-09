@@ -172,6 +172,10 @@ class HijriDate:
             s = f"{self.day} {self.month_name_en} {self.year} AH"
         else:
             raise ValueError(f"Unsupported language {lang!r}; expected 'en' or 'ar'")
+        if not isinstance(arabic_digits, bool):
+            raise TypeError(
+                f"format() arabic_digits must be a bool, got {type(arabic_digits).__name__}"
+            )
         return s.translate(ARABIC_DIGITS) if arabic_digits else s
 
     def __str__(self) -> str:
