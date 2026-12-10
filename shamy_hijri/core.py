@@ -47,7 +47,11 @@ def month_length(year: int, month: int) -> int:
 
 
 def year_length(year: int) -> int:
-    """Return the days in an Umm al-Qura year, or raise ValueError outside the supported range."""
+    """Return the days in an Umm al-Qura year, or raise ValueError outside the supported range.
+
+    A supported year is 353-356 days long: 354 or 355 in most years, 353 in
+    1344, 1356 and 1401, and 356 in 1343 and 1349.
+    """
     if type(year) is not int:
         raise TypeError("year must be int")
     if not (FIRST_YEAR <= year <= LAST_YEAR):

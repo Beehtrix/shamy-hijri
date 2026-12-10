@@ -79,9 +79,15 @@ def test_matches_independent_library():
             d += dt.timedelta(days=7)
 
 def test_month_lengths():
-    for y in range(1365, 1500):
-        assert all(month_length(y, m) in (29, 30) for m in range(1, 13)), y
-        assert year_length(y) in (353, 354, 355)
+    # Whole supported range: the irregular months and years are named above, so
+    # everything else has to be the usual 29/30 months and 353/354/355 years.
+    for y in range(FIRST_YEAR, LAST_YEAR + 1):
+        for m in range(1, 13):
+            if (y, m) in KNOWN_IRREGULAR_MONTHS:
+                continue
+            assert month_length(y, m) in (29, 30), (y, m)
+        if y not in KNOWN_IRREGULAR_YEARS:
+            assert year_length(y) in (353, 354, 355), y
 
 
 @pytest.mark.parametrize("year,month,day,next_year", [
@@ -261,6 +267,31 @@ def test_year_lengths_are_354_or_355_except_known_irregular():
             continue
         seen_irregular[y] = length
     assert seen_irregular == KNOWN_IRREGULAR_YEARS
+
+
+def test_year_length_distribution_matches_documentation():
+    # The README API table, the README range section and the year_length()
+    # docstring all state 353-356 with these years named. Pin the counts, so a
+    # change to the table fails here instead of only in the docs (#104).
+    from collections import Counter
+
+    counts = Counter(year_length(y) for y in range(FIRST_YEAR, LAST_YEAR + 1))
+    assert counts == {353: 3, 354: 95, 355: 58, 356: 2}
+    assert year_length(1343) == year_length(1349) == 356
+
+
+def test_year_length_documents_real_range():
+    # The documentation is the thing #104 reported as wrong, so read it too:
+    # both places a caller looks must keep the 353-356 range and name the years.
+    import pathlib
+
+    readme = (pathlib.Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+    sources = {"README.md": readme, "year_length() docstring": year_length.__doc__ or ""}
+    for name, raw in sources.items():
+        text = " ".join(raw.split())  # the docstring wraps mid-sentence
+        assert "353-356" in text, name
+        assert "353 in 1344, 1356 and 1401" in text, name
+        assert "356 in 1343 and 1349" in text, name
 
 
 @pytest.mark.parametrize("year", [FIRST_YEAR - 1, LAST_YEAR + 1])

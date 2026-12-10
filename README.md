@@ -143,7 +143,7 @@ Local moon sighting can differ by a day. Regenerate the table with
 | `HijriDate.weekday()` | `int` | Monday is 0 and Sunday is 6, like `datetime.date.weekday()`. |
 | `HijriDate.from_iso(value)` | `HijriDate` | Parses `"1445-09-01"` (the `isoformat()` shape); raises `ValueError` otherwise. |
 | `month_length(year, month)` | `int` | 29 or 30 (28 or 31 only in pre-1356 AH historical data). Raises `TypeError` if `year` or `month` is not an `int` (including `bool`), and `ValueError` outside the supported range. |
-| `year_length(year)` | `int` | 353-355 days. |
+| `year_length(year)` | `int` | 353-356 days: 354 or 355 in most years, 353 in 1344, 1356 and 1401, 356 in 1343 and 1349. |
 | `is_valid(year, month, day)` | `bool` | Never raises. Non-`int` arguments (including `bool`) return `False`. |
 | `today()` | `HijriDate` | Today in the local timezone. |
 | `SUPPORTED_RANGE` | `(date, date)` | `(1924-08-01, 2077-11-16)`. |
@@ -153,6 +153,7 @@ Local moon sighting can differ by a day. Regenerate the table with
 
 - Supported: 1 Muharram 1343 AH (1924-08-01) through the end of 1500 AH (2077-11-16). Anything outside raises `ValueError` instead of returning a quietly wrong date.
 - Month lengths follow the published Umm al-Qura calendar. Years before 1356 AH are historical and contain a few 28 or 31 day months; official Umm al-Qura starts at 1356 AH.
+- A supported year is 353-356 days long. It is 354 or 355 in 153 of the 158 years, 353 in 1344, 1356 and 1401, and 356 in 1343 and 1349. The two 356-day years come from the same historical data described above; they are not a conversion error.
 - Umm al-Qura is an administrative calendar. Actual moon sighting in a given country can differ by a day, so treat this as the Saudi civil calendar, not as a religious ruling.
 - The month table is derived from the MIT-licensed [hijridate](https://github.com/dralshehri/hijridate) project (formerly hijri-converter), whose data is compiled from the officially published Umm al-Qura calendars. It is not an independent source, and the test suite's comparison with hijridate only checks that this library reads the table correctly.
 

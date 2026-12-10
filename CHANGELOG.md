@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `HijriDate.format()` raises `TypeError` when `arabic_digits` is not a bool, instead of treating any non-empty value as true (#96).
 
 ### Documentation
+- State the real `year_length()` range: 353-356 days, with 1343 and 1349 named as the two 356-day years, in the README API table, the README range section and the docstring; a test now pins the distribution and the wording so they cannot drift apart (#104).
 - Document `TypeError` and `ValueError` in docstrings and the README API table for `month_length()`, `HijriDate.shift()`, and `HijriDate.format()` (#99).
 - Generate a reproducible Ramadan and Eid date table for 1445–1450 AH from the embedded calendar (#46).
 - README examples for sorting and comparing Hijri dates (#28).
