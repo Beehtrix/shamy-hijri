@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Fixed
+- Every `--json` path prints the same object, `{"hijri": ..., "gregorian": ...}`: `--today --json` no longer adds a `formatted` key that the conversion paths omit, and one helper builds the object for all three paths (#102).
 - The CLI prints nothing to stdout when one of its arguments fails, so a failed run no longer leaves a partial answer behind (#103).
 - Raise `ValueError` for any out-of-range offset passed to `HijriDate.add_days()` (#94).
 - `HijriDate.format()` raises `TypeError` when `arabic_digits` is not a bool, instead of treating any non-empty value as true (#96).
