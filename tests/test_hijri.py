@@ -813,3 +813,20 @@ def test_cli_invalid_or_out_of_range_returns_exit_code_1(argv, expected, capsys)
     err = captured.err.lower()
     assert any(fragment in err for fragment in expected)
 
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["1445-09-01", "extra"],
+        ["1445-09-01", "extra", "--json"],
+        ["--gregorian", "2024-03-11", "--gregorian", "1900-01-01"],
+        ["--gregorian", "2024-03-11", "--gregorian", "1900-01-01", "--json"],
+    ],
+)
+def test_cli_prints_nothing_when_one_argument_fails(argv, capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(argv) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.startswith("error: ")

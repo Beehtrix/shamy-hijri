@@ -49,29 +49,32 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if bool(args.date) + bool(args.today) + bool(gregorian) != 1:
             raise ValueError("specify exactly one of YYYY-MM-DD, --today, or --gregorian YYYY-MM-DD")
 
+        lines: list[str] = []
         if args.today:
             greg = _dt.date.today()
             hijri = to_hijri(greg)
             if args.json:
-                print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat(), "formatted": hijri.format()}))
+                lines.append(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat(), "formatted": hijri.format()}))
             else:
-                print(f"{hijri.isoformat()} ({hijri.format()}) / {greg.isoformat()}")
+                lines.append(f"{hijri.isoformat()} ({hijri.format()}) / {greg.isoformat()}")
         elif gregorian:
             for value in gregorian:
                 greg = _parse_gregorian_iso(value)
                 hijri = to_hijri(greg)
                 if args.json:
-                    print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
+                    lines.append(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
                 else:
-                    print(hijri.isoformat())
+                    lines.append(hijri.isoformat())
         else:
             for value in args.date:
                 hijri = HijriDate.from_iso(value)
                 greg = hijri.to_gregorian()
                 if args.json:
-                    print(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
+                    lines.append(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
                 else:
-                    print(greg.isoformat())
+                    lines.append(greg.isoformat())
+        for line in lines:
+            print(line)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
