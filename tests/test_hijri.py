@@ -732,16 +732,27 @@ def test_cli_json_today(capsys):
     captured = capsys.readouterr()
     assert captured.err == ""
     obj = json.loads(captured.out)
-    assert list(obj) == ["hijri", "gregorian", "formatted"]
+    assert list(obj) == ["hijri", "gregorian"]
     valid = [
         {
             "hijri": to_hijri(d).isoformat(),
             "gregorian": d.isoformat(),
-            "formatted": to_hijri(d).format(),
         }
         for d in (before, after)
     ]
     assert obj in valid
+
+
+def test_cli_json_shape_is_the_same_for_today_and_a_conversion(capsys):
+    from shamy_hijri.__main__ import main
+
+    assert main(["1445-09-01", "--json"]) == 0
+    conversion = json.loads(capsys.readouterr().out)
+    assert main(["--today", "--json"]) == 0
+    today = json.loads(capsys.readouterr().out)
+    assert list(conversion) == ["hijri", "gregorian"]
+    assert set(today) == set(conversion)
+    assert list(today) == list(conversion)
 
 
 def test_cli_non_json_output_unchanged(capsys):

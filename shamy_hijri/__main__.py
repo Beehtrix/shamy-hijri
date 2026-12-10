@@ -28,6 +28,11 @@ def _parse_gregorian_iso(value: str) -> _dt.date:
         raise ValueError(f"Invalid Gregorian date {value!r}: {exc}") from None
 
 
+def _json_line(hijri: HijriDate, gregorian: _dt.date) -> str:
+    """Build the one JSON shape that every CLI path prints."""
+    return json.dumps({"hijri": hijri.isoformat(), "gregorian": gregorian.isoformat()})
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     """Run the shamy-hijri CLI and return a process exit code."""
     parser = _Parser(
@@ -54,7 +59,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             greg = _dt.date.today()
             hijri = to_hijri(greg)
             if args.json:
-                lines.append(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat(), "formatted": hijri.format()}))
+                lines.append(_json_line(hijri, greg))
             else:
                 lines.append(f"{hijri.isoformat()} ({hijri.format()}) / {greg.isoformat()}")
         elif gregorian:
@@ -62,7 +67,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 greg = _parse_gregorian_iso(value)
                 hijri = to_hijri(greg)
                 if args.json:
-                    lines.append(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
+                    lines.append(_json_line(hijri, greg))
                 else:
                     lines.append(hijri.isoformat())
         else:
@@ -70,7 +75,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 hijri = HijriDate.from_iso(value)
                 greg = hijri.to_gregorian()
                 if args.json:
-                    lines.append(json.dumps({"hijri": hijri.isoformat(), "gregorian": greg.isoformat()}))
+                    lines.append(_json_line(hijri, greg))
                 else:
                     lines.append(greg.isoformat())
         for line in lines:
